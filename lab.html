@@ -631,7 +631,7 @@ footer.MN-foot{
 .formula-block{background:#05050c;border:1px solid var(--border);border-radius:8px;padding:1rem;font-family:'JetBrains Mono',monospace;color:var(--cyan);overflow-x:auto}
 .li{font-size:1.2rem}.lt{display:block;color:var(--text);font-weight:600}.ld{display:block;color:var(--muted);font-size:.8rem;font-family:'JetBrains Mono',monospace}
 </style>
-</head>
+<style>.config-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}</style></head>
 <body class="en">
 <nav class="MN">
   <a href="/paper1/" class="MN-logo">Results</a>
@@ -693,12 +693,12 @@ footer.MN-foot{
   <header>
     <a class="back-link" href="/">← research.nexcore.ltd</a>
     <h1><span data-li="en">Prime-Correlation Analysis Lab</span><span data-li="mn">Анхны тоонуудын хамаарлыг судлах лаборатори</span></h1><p style="margin:1em 0"><a href="/problem-1.html">f(x) · 17/17 · Cohen’s d ≈ 2.54 ↗</a><br><span data-li="mn">Доорх A(p) туршилтын тоолуур сонгосон анхны тоонуудаас хамаарна.</span><span data-li="en">The separate A(p) counter below depends on your prime selection.</span></p>
-    <p class="tagline"><span data-li="en">Run the exact analysis in your browser. Upload any Odlyzko zero data and check whether the prime-indexed excess pattern replicates in your data — no server, no installation.</span><span data-li="mn">Браузерт яг шинжилгээ ажиллуул. Одлызкогийн тэгийн өгөгдөл upload хийж прайм-индекстэй илүүдлийн хэв маяг өөрийн өгөгдөлд давтагдах эсэхийг шалга — сервер, суулгалт шаардахгүй.</span></p>
+    <p class="tagline"><span data-li="en">Upload zeros to compute lag covariances locally. For Table 2, use 12 prime lags and set the maximum to the full file length. The nominal p-value assumes independent pairs and is for reference only.</span><span data-li="mn">Тэгүүдийн файлыг оруулж, хоцрогдлын ковариацыг хөтөчдөө тооцоолно. 2-р хүснэгтийн бүтэн файлын үр дүнг давтахдаа 12 анхны тоо сонгож, дээд хязгаарыг файлын нийт мөрийн тоогоор тохируулна. Хосуудыг үл хамаарах гэж үзсэн p-утгыг зөвхөн лавлагаанд ашиглана.</span></p>
   </header>
 
   <div class="steps">
     <div class="step-card"><div class="step-n">1</div><div class="step-text"><strong><span data-li="en">Upload zeros</span><span data-li="mn">Тэгүүдийн файл оруулах</span></strong><span data-li="en">Odlyzko zero file (one number per line, imaginary parts γₙ)</span><span data-li="mn">Одлызкогийн тэгийн файл (мөр бүрт нэг тоо, γₙ хийсвэр хэсэг)</span></div></div>
-    <div class="step-card"><div class="step-n">2</div><div class="step-text"><strong><span data-li="en">Configure</span><span data-li="mn">Тохируулах</span></strong><span data-li="en">Select primes to test and normalization height T</span><span data-li="mn">Турших анхны тоонууд болон нормчлолын T өндрийг сонгоно</span></div></div>
+    <div class="step-card"><div class="step-n">2</div><div class="step-text"><strong><span data-li="en">Configure</span><span data-li="mn">Тохируулах</span></strong><span data-li="en">Select prime lags and the maximum number of zeros</span><span data-li="mn">Хоцрогдол болон ашиглах тэгийн тоог сонгоно</span></div></div>
     <div class="step-card"><div class="step-n">3</div><div class="step-text"><strong><span data-li="en">Run &amp; compare</span><span data-li="mn">Ажиллуулж харьцуулах</span></strong><span data-li="en">Get r, p-value, scatter plot — compare with published results</span><span data-li="mn">r, p-утга, сарнилын график гаргаж нийтэлсэн үр дүнтэй харьцуулна</span></div></div>
   </div>
 
@@ -711,21 +711,17 @@ footer.MN-foot{
   </div>
 
   <div class="config-row">
-    <div class="config-box">
-      <div class="config-label"><span data-li="en">Height T (approx)</span><span data-li="mn">Өндөр T (ойролцоо)</span></div>
-      <input type="number" id="height-T" value="74920" step="1">
-      <div style="font-size:.7rem;color:var(--muted);margin-top:.4rem;">zeros2≈74920 · zeros3≈10¹²</div>
-    </div>
+    
     <div class="config-box">
       <div class="config-label"><span data-li="en">Max zeros to use</span><span data-li="mn">Ашиглах тэгийн дээд тоо</span></div>
-      <input type="number" id="max-zeros" value="10000" step="1000">
+      <input type="number" id="max-zeros" value="10000" step="1" min="100">
     </div>
     <div class="config-box">
       <div class="config-label"><span data-li="en">Primes to test</span><span data-li="mn">Шалгах анхны тоонууд</span></div>
       <select id="prime-set">
-        <option value="12">First 12 (2..37)</option>
-        <option value="8">First 8 (2..19)</option>
-        <option value="20">First 20 (2..71)</option>
+        <option value="12">12 (2–37)</option>
+        <option value="8">8 (2–19)</option>
+        <option value="20">20 (2–71)</option>
       </select>
     </div>
   </div>
@@ -810,127 +806,7 @@ footer.MN-foot{
 
 
 
-<script>
-const LAB_PRIMES=[2,3,5,7,11,13,17,19,23,29,31,37];
-const DL={paper_bgcolor:'#111118',plot_bgcolor:'#111118',font:{color:'#aaa'},margin:{t:25,r:20,b:45,l:55}};
-const PC={responsive:true,displayModeBar:false};
 
-// ── Drag & drop ──
-const dz=document.getElementById('drop-zone');
-const fi=document.getElementById('file-input');
-if(dz){
-  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag-over');});
-  dz.addEventListener('dragleave',()=>dz.classList.remove('drag-over'));
-  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag-over');handleFile(e.dataTransfer.files[0]);});
-  dz.addEventListener('click',()=>fi.click());
-}
-if(fi) fi.addEventListener('change',e=>handleFile(e.target.files[0]));
-
-function handleFile(file){
-  if(!file) return;
-  document.getElementById('upload-title').textContent=file.name;
-  log('File loaded: '+file.name+' ('+Math.round(file.size/1024)+' KB)');
-  const reader=new FileReader();
-  reader.onload=e=>{ window._zerosData=parseZeros(e.target.result); log('Parsed '+window._zerosData.length+' zeros.'); };
-  reader.readAsText(file);
-}
-
-function parseZeros(text){
-  const lines=text.split('\n');
-  const nums=[];
-  for(const l of lines){
-    const v=parseFloat(l.trim());
-    if(!isNaN(v) && v>0) nums.push(v);
-  }
-  return nums;
-}
-
-function log(msg){
-  const box=document.getElementById('log-box');
-  if(box){ box.style.display='block'; box.textContent+=msg+'\n'; box.scrollTop=box.scrollHeight; }
-}
-
-// ── Pearson r ──
-function pearsonR(xs,ys){
-  const n=xs.length;
-  const mx=xs.reduce((a,b)=>a+b)/n, my=ys.reduce((a,b)=>a+b)/n;
-  let num=0,dx2=0,dy2=0;
-  for(let i=0;i<n;i++){const dx=xs[i]-mx,dy=ys[i]-my;num+=dx*dy;dx2+=dx*dx;dy2+=dy*dy;}
-  return num/Math.sqrt(dx2*dy2);
-}
-
-// ── Run analysis ──
-document.getElementById('run-btn').addEventListener('click',function(){
-  const zeros=window._zerosData;
-  if(!zeros||zeros.length<100){ log('ERROR: load a zeros file first (min 100 zeros)'); return; }
-
-  const maxZ=parseInt(document.getElementById('max-zeros').value)||10000;
-  const z=zeros.slice(0,Math.min(maxZ,zeros.length));
-  const T=parseFloat(document.getElementById('height-T').value)||z[Math.floor(z.length/2)];
-  const tau=Math.log(T/(2*Math.PI));
-
-  log('Running with '+z.length+' zeros, T='+T.toFixed(0)+', tau='+tau.toFixed(4));
-
-  // Compute spacings
-  const sp=[];
-  for(let i=0;i<z.length-1;i++) sp.push((z[i+1]-z[i])*tau/(2*Math.PI));
-
-  // BK correlation A(p)
-  const Ap=[],Bp=[];
-  const primeSet=document.getElementById('prime-set').value==='all'?
-    [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47]:LAB_PRIMES;
-
-  for(const p of primeSet){
-    const phase=z.slice(0,z.length-1).map(g=>Math.cos(2*Math.PI*Math.log(p)*g/tau));
-    const r=pearsonR(sp,phase);
-    Ap.push(r);
-    Bp.push(Math.pow(Math.log(p),2)/p);
-  }
-
-  const r_val=pearsonR(Bp,Ap);
-  const pos=Ap.filter(a=>a>0).length;
-
-  // Display results
-  document.getElementById('results').style.display='block';
-  document.getElementById('res-r').textContent=r_val.toFixed(4);
-  document.getElementById('res-pos').textContent=pos+'/'+primeSet.length;
-  document.getElementById('res-n').textContent=z.length;
-  document.getElementById('res-c').textContent=(r_val/Math.max(...Bp)).toFixed(2);
-
-  // Compare
-
-  document.getElementById('cmp-yours').textContent='r='+r_val.toFixed(4);
-
-  // Table
-  const tbody=document.getElementById('prime-tbody');
-  if(tbody){
-    tbody.innerHTML='';
-    primeSet.forEach((p,i)=>{
-      const tr=document.createElement('tr');
-      const pos_icon=Ap[i]>0?'✓':'✗';
-      tr.innerHTML='<td>'+p+'</td><td>'+Bp[i].toFixed(6)+'</td><td>'+Ap[i].toFixed(4)+'</td><td>'+pos_icon+'</td>';
-      tbody.appendChild(tr);
-    });
-  }
-
-  // Charts
-  if(typeof Plotly!=='undefined'){
-    Plotly.newPlot('scatter-chart',[
-      {x:Bp,y:Ap,mode:'markers+text',text:primeSet.map(p=>'p='+p),
-       textposition:'top center',type:'scatter',name:'A(p) observed'},
-      {x:[0,Math.max(...Bp)*1.1],y:[0,Math.max(...Bp)*1.1*r_val/Math.max(...Bp)],
-       mode:'lines',type:'scatter',name:'fit'}
-    ],{...DL,title:'A(p) vs B(p)'},PC);
-
-    Plotly.newPlot('bar-chart',[{
-      x:primeSet.map(p=>'p='+p),y:Ap,type:'bar',
-      marker:{color:Ap.map(a=>a>0?'#00d4ff':'#ff4d6d')}
-    }],{...DL,title:'A(p) by prime'},PC);
-  }
-
-  log('Done. r='+r_val.toFixed(4)+', positive: '+pos+'/'+primeSet.length);
-});
-</script>
 
 
 
@@ -1050,5 +926,248 @@ document.getElementById('run-btn').addEventListener('click',function(){
   try{setLang(localStorage.getItem('lang')||'en')}catch(e){setLang('en')}
 })();
 </script>
+<script>
+(function(){
+
+const PRIMES_12 = [2,3,5,7,11,13,17,19,23,29,31,37];
+const PRIMES_8  = [2,3,5,7,11,13,17,19];
+const PRIMES_20 = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71];
+
+let zeros = null;
+
+const DL = {
+  paper_bgcolor:'#0e0e1c', plot_bgcolor:'#0e0e1c',
+  font:{family:'Space Grotesk', color:'#5a5a7a', size:11},
+  xaxis:{gridcolor:'rgba(255,255,255,.05)', zerolinecolor:'rgba(255,255,255,.05)'},
+  yaxis:{gridcolor:'rgba(255,255,255,.05)', zerolinecolor:'rgba(255,255,255,.05)'},
+  margin:{t:16,r:16,b:50,l:60}
+};
+const PC = {responsive:true, displayModeBar:false};
+
+// File upload
+document.getElementById('file-input').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (f) loadFile(f);
+});
+
+const dz = document.getElementById('drop-zone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('drag');
+  const f = e.dataTransfer.files[0];
+  if (f) loadFile(f);
+});
+
+
+const say=(en,mn)=>document.body.classList.contains('mn')?mn:en;
+const run=document.getElementById('run-btn'), boot=document.getElementById('boot-btn');
+let seq=0;
+function loadFile(f){
+  const token=++seq;
+  zeros=null; run.disabled=true; if(boot)boot.disabled=true;
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('log-box').textContent='';
+  if(boot)document.getElementById('bootstrap-results').style.display='none';
+  const title=document.getElementById('upload-title');
+  title.textContent=f.name;
+  const reader=new FileReader();
+  reader.onerror=()=>{if(token===seq)log(say('Cannot read file','Файлыг уншиж чадсангүй'),'err')};
+  reader.onload=()=>{
+   if(token!==seq)return;
+   const rows=reader.result.split(/\r?\n/);
+   // A constant offset cancels in gaps. Keep offsets to preserve precision.
+   if(rows[0].startsWith('Values of gamma - 267653395647,'))rows.splice(0,9);
+   const values=rows.map(s=>s.trim()).filter(Boolean).map(Number);
+   if(values.length<100||values.some((x,i)=>!Number.isFinite(x)||(i&&x<=values[i-1]))){
+     log(say('Use at least 100 increasing values, one per line.','Өсөх дараалалтай 100-аас доошгүй тоог мөр бүрт нэгээр оруулна уу.'),'err');return;
+   }
+   zeros=values;
+   title.textContent=f.name+' · '+zeros.length.toLocaleString()+say(' zeros loaded',' тэг ачааллаа');
+   run.disabled=false;
+  };
+  reader.readAsText(f);
+}
+function log(msg, cls='') {
+  const box = document.getElementById('log-box');
+  box.classList.add('show');
+  const d = document.createElement('div');
+  d.className = 'log-line' + (cls ? ' log-'+cls : '');
+  d.textContent = '› ' + msg;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function pearsonr(x, y) {
+  const n = x.length;
+  const mx = x.reduce((a,b)=>a+b)/n;
+  const my = y.reduce((a,b)=>a+b)/n;
+  let num=0, dx2=0, dy2=0;
+  for (let i=0;i<n;i++){
+    const dxi=x[i]-mx, dyi=y[i]-my;
+    num+=dxi*dyi; dx2+=dxi*dxi; dy2+=dyi*dyi;
+  }
+  const r = num/Math.sqrt(dx2*dy2);
+  // t-test p-value approximation
+  const t = r*Math.sqrt((n-2)/(1-r*r));
+  const p = 2*(1 - tCDF(Math.abs(t), n-2));
+  return {r, p};
+}
+
+// Approximate t-distribution CDF using regularized incomplete beta
+function tCDF(t, df) {
+  const x = df/(df+t*t);
+  return 1 - 0.5*betai(df/2, 0.5, x);
+}
+function betai(a, b, x) {
+  // Simple continued fraction approximation
+  if (x < 0 || x > 1) return 0;
+  if (x === 0) return 0;
+  if (x === 1) return 1;
+  const lbeta = lgamma(a)+lgamma(b)-lgamma(a+b);
+  const front = Math.exp(Math.log(x)*a + Math.log(1-x)*b - lbeta) / a;
+  // Lentz continued fraction
+  let d=1-((a+b)*x)/(a+1), f=1+1e-30, c=f;
+  d=1/d; f=c*d;
+  for (let m=1;m<=100;m++){
+    let aa=m*(b-m)*x/((a+2*m-1)*(a+2*m));
+    d=1+aa*d; c=1+aa/c;
+    d=1/d; f*=c*d;
+    aa=-(a+m)*(a+b+m)*x/((a+2*m)*(a+2*m+1));
+    d=1+aa*d; c=1+aa/c;
+    d=1/d; f*=c*d;
+    if (Math.abs(c*d-1)<1e-8) break;
+  }
+  return front*f;
+}
+function lgamma(x) {
+  const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+  let y=x, tmp=x+5.5;
+  tmp-=(x+0.5)*Math.log(tmp);
+  let ser=1.000000000190015;
+  for(let j=0;j<6;j++) ser+=c[j]/++y;
+  return -tmp+Math.log(2.5066282746310005*ser/x);
+}
+
+function runAnalysis() {
+  if (!zeros) return;
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('log-box').innerHTML = '';
+
+
+  const maxN = Number(document.getElementById('max-zeros').value);
+  const pset = document.getElementById('prime-set').value;
+  const primes = pset==='8' ? PRIMES_8 : pset==='20' ? PRIMES_20 : PRIMES_12;
+
+  if(!Number.isInteger(maxN)||maxN<100){log(say('Choose at least 100 zeros.','100-аас доошгүй тэг сонгоно уу.'),'err');return;}
+  const data = zeros.slice(0, Math.min(maxN, zeros.length));
+  const N = data.length;
+
+  log(say('Zeros used','Ашигласан тэгийн тоо')+' = '+N.toLocaleString());
+  log(say('Prime lags','Анхны тоон хоцрогдол')+' = '+primes.length);
+
+
+  // Spacings
+  const delta = [];
+  for (let i=0;i<N-1;i++) delta.push(data[i+1]-data[i]);
+  const mean_d = delta.reduce((a,b)=>a+b)/delta.length;
+  const cd = delta.map(d=>d-mean_d);
+
+  log(say('Mean spacing','Дундаж зай')+' = '+mean_d.toFixed(6));
+
+  // Covariance at each prime lag
+  const Ap = [];
+  const Bp = [];
+  const tableRows = [];
+
+  for (const p of primes) {
+    // Lag = p (using prime directly as lag index)
+    let cov = 0;
+    const len = cd.length - p;
+    if (len < 10) { log(`Lag ${p} too large, skipping`,'err'); continue; }
+    for (let i=0;i<len;i++) cov += cd[i]*cd[i+p];
+    cov /= len;
+
+    const lp = Math.log(p);
+    const bp = lp*lp/p;
+
+    Ap.push(cov);
+    Bp.push(bp);
+    tableRows.push({p, cov, bp, ratio: cov/bp, pos: cov>0});
+  }
+
+  // Pearson correlation
+  const {r, p: pval} = pearsonr(Ap, Bp);
+  if(!Number.isFinite(r)){log(say('Correlation undefined for this input.','Энэ өгөгдөлд хамаарлын коэффициент тодорхойгүй.'),'err');return;}
+  const posCount = tableRows.filter(x=>x.pos).length;
+  const C_est = Ap.reduce((a,b)=>a+b)/Ap.length / (Bp.reduce((a,b)=>a+b)/Bp.length);
+
+  log(`r = ${r.toFixed(4)}`, 'hi');
+  log(say('Nominal p','Нэрлэсэн p')+' = '+pval.toExponential(3), 'hi');
+  log(`${posCount}/${tableRows.length}`+say(' positive',' эерэг'), posCount===tableRows.length?'ok':'');
+  log(`C ≈ ${C_est.toFixed(2)}`);
+
+  // Format p-value nicely
+  const pvStr = pval < 1e-10 ? pval.toExponential(2) : pval.toFixed(6);
+
+  // Update UI
+  const rEl = document.getElementById('res-r');
+  rEl.textContent = r.toFixed(4);
+  rEl.style.color = r > 0.7 ? 'var(--green)' : r > 0.5 ? 'var(--gold)' : 'var(--red)';
+
+  document.getElementById('res-pv').textContent = pvStr;
+  document.getElementById('res-pv').className = 'rs-val ' + (pval < 0.001 ? 'good' : 'warn');
+  document.getElementById('res-pos').textContent = `${posCount}/${tableRows.length}`;
+  document.getElementById('res-pos').className = 'rs-val ' + (posCount===tableRows.length?'good':'warn');
+  document.getElementById('res-n').textContent = N.toLocaleString();
+  document.getElementById('res-c').textContent = C_est.toFixed(2);
+  document.getElementById('cmp-yours').textContent = r.toFixed(4);
+
+  // Prime table
+  const tbody = document.getElementById('prime-tbody');
+  tbody.innerHTML = '';
+  for (const row of tableRows) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${row.p}</td><td>${row.bp.toFixed(6)}</td><td>${row.cov.toFixed(6)}</td><td>${isNaN(row.ratio)?'—':row.ratio.toFixed(2)}</td><td class="${row.pos?'pos':'neg'}">${row.pos?'✅ +':'❌ −'}</td>`;
+    tbody.appendChild(tr);
+  }
+
+  document.getElementById('results').classList.add('show');
+  if(boot)boot.disabled=data.length<200;
+  if(typeof Plotly==='undefined'){log(say('Charts unavailable. See table.','График ачаалсангүй. Хүснэгтийг харна уу.'));return;}
+  // Scatter plot
+  Plotly.newPlot('scatter-chart', [
+    {x:Bp, y:Ap, mode:'markers+text', text:primes.map(p=>'p='+p),
+     textposition:'top center', marker:{color:'#00d4ff',size:10}, name:say('Your result','Таны үр дүн'), type:'scatter'},
+    {x:[0, Math.max(...Bp)*1.1], y:[0, Math.max(...Bp)*1.1*C_est],
+     mode:'lines', line:{color:'#4d9fff',dash:'dash',width:1},
+     name:'Fit (C='+C_est.toFixed(1)+')', type:'scatter'}
+  ], {...DL,
+    xaxis:{...DL.xaxis,title:'B(p) = (log p)²/p'},
+    yaxis:{...DL.yaxis,title:say('A(p) observed','Хэмжсэн A(p)')},
+    legend:{bgcolor:'#0e0e1c',bordercolor:'rgba(255,255,255,.06)'}
+  }, PC);
+
+  // Bar chart
+  Plotly.newPlot('bar-chart', [{
+    x: primes.map(p=>'p='+p),
+    y: Ap,
+    type:'bar',
+    marker:{color: Ap.map(a=>a>0?'#00e5a0':'#ff4d6d')},
+    name:'A(p)'
+  }], {...DL,
+    xaxis:{...DL.xaxis,title:say('Prime p','Анхны тоо p')},
+    yaxis:{...DL.yaxis,title:'A(p)'},
+    shapes:[{type:'line',x0:-.5,x1:primes.length-.5,y0:0,y1:0,
+      line:{color:'rgba(255,255,255,.3)',width:1}}]
+  }, PC);
+
+  document.getElementById('results').classList.add('show');
+  log(say('Analysis complete!','Тооцоолол дууслаа.'), 'ok');
+}
+
+function setVLang(lang){if(typeof setLang==="function")setLang(lang);}
+
+window.runAnalysis=runAnalysis;})();</script>
 </body>
 </html>

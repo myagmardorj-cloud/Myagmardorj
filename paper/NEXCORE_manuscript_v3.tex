@@ -9,7 +9,7 @@
 A Reproducible Recomputation and Audit\\[0.4em]
 \large\normalfont Revised manuscript (V3) --- computational observations, not a proof of any conjecture}
 \author{Myagmardorj Namnansuren\\ \small Nexcore LTD, Ulaanbaatar, Mongolia}
-\date{December 2026\\ \small Code and data: \url{https://github.com/myagmardorj-cloud/Myagmardorj}\quad Zenodo (V3.0): DOI 10.5281/zenodo.25706260}
+\date{December 2026\\ \small Code and data: \url{https://github.com/myagmardorj-cloud/Myagmardorj}\quad Zenodo (V3.0): \href{https://doi.org/10.5281/zenodo.25706260}{DOI 10.5281/zenodo.25706260}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -37,7 +37,7 @@ we treat $d$ as descriptive, not as an inferential test statistic.
 
 \section{Results}
 \begin{table}[h]\centering
-\begin{tabular}{lrrrrr}\toprule
+\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrr}\toprule
 Block & mean (primes) & mean (composites) & mean (powers $k\ge2$) & positive primes/powers & $d$\\\midrule
 zeros1 & 4087.31 & 343.08 & 1762.87 & 17/17, 8/8 & 2.5391\\
 zeros6 & 2978.84 & 250.92 & 1284.90 & 17/17, 8/8 & 2.5388\\
@@ -68,7 +68,7 @@ The sign instability and wide sub-sample ranges mean these correlations do not c
 \texttt{python verify\_v3.py} recomputes all tables without calling the earlier code; \texttt{python compare\_v3.py} compares both implementations at every point. Data checksums are in \texttt{DATA\_SHA256.txt}.
 
 \begin{thebibliography}{9}
-\bibitem{gonek} S. M. Gonek, \emph{A formula of Landau and mean values of $\zeta(s)$}, in Topics in Analytic Number Theory (S. W. Graham, J. D. Vaaler, eds.), Univ. of Texas Press, 1985, 92--97. [citation details to be verified before submission]
+\bibitem{gonek} S. M. Gonek, \emph{A formula of Landau and mean values of $\zeta(s)$}, in Topics in Analytic Number Theory (S. W. Graham, J. D. Vaaler, eds.), University of Texas Press, Austin, 1985, pp. 92--97.
 \bibitem{bk} E. Bogomolny and J. P. Keating, \emph{Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation}, Phys. Rev. Lett. 77 (1996) 1472.
 \bibitem{bk13} E. Bogomolny and J. P. Keating, \emph{Two-point correlation function for Dirichlet $L$-functions}, arXiv:1307.6010 (2013).
 \bibitem{dhp} B. Durkan, C. Hughes and A. Pearce-Crump, \emph{Generalisations of the Landau--Gonek theorem and applications to mean values of zeta}, arXiv:2601.18025 (2026).
