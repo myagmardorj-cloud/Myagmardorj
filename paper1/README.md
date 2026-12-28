@@ -15,12 +15,12 @@ C estimates near 3 in zeros1/zeros6, but not stable across all datasets.
 
 ```bash
 git clone https://github.com/myagmardorj-cloud/Myagmardorj
-cd Myagmardorj
+cd Myagmardorj/paper1
 pip install -r requirements.txt
 python scripts/analyze.py zeros_ht.txt
 ```
 
-**Note:** zeros_ht.txt must be downloaded separately from:
+**Note:** zeros_ht.txt is bundled. Original source:
 http://www-users.cse.umn.edu/~odlyzko/zeta_tables/
 (Zeros number 10^12+1 through 10^12+10^4)
 
@@ -88,7 +88,7 @@ python scripts/run_all.py zeros1.txt
 
 ```bash
 git clone https://github.com/myagmardorj-cloud/Myagmardorj
-cd Myagmardorj
+cd Myagmardorj/paper1
 pip install -r requirements.txt
 
 # Download zero data from Odlyzko:
@@ -107,7 +107,7 @@ BK predictor B(p) = (log p)²/p across 12 primes on three datasets:
 
 | Dataset | Height T  | Pearson r | Naive p-value†  |
 |---------|-----------|-----------|-----------------|
-| zeros_ht  | ~74,920   | 0.5113    | —               |
+| zeros_ht  | ~2.677e11   | 0.5113    | —               |
 | zeros1  | ~10¹²     | **0.6847**              | —               |
 | zeros6  | ~10¹³     | 0.4509    | —               |
 
@@ -174,7 +174,9 @@ python scripts/analyze.py zeros1.txt
 | r (zeros1) | 0.6847 | Bootstrap UNSTABLE; replication needed |
 | Shuffled r | ≈ 0.0 ± 0.2 | Run controls/01 |
 | GUE r | ≈ 0.0 ± 0.2 | Run controls/02 |
-| Prime excess visible | Yes | 12/12 primes |
+| f(x) positive at primes, x = 2…59 | 17/17 in each sample | 41 composites per sample, pooled Cohen’s d = 2.5391, 2.5388, 2.5490 |
+
+Run `python ../verify_v2.py` from paper1 for this f(x) check. The historical A(p) lag experiment uses a different set of primes.
 
 → Replication attempt? Open a [Discussion](../../discussions).
 

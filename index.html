@@ -297,7 +297,7 @@ sup,sub{font-size:.7em}
       <span data-li="en">Computational explorations in number theory, analytic mathematics, and numerical verification of open conjectures.</span>
       <span data-li="mn">Тооны онол, аналитик математик, нээлттэй таамаглалуудын тоон баталгаажуулалтын судалгаа.</span>
     </p>
-    <div class="hero-stats">
+    <a style="display:inline-block;padding:12px 18px;border:1px solid #63dbcf;border-radius:9px;color:#85efdc" href="landscape.html">V2.0 · <span data-li="mn">Мянганы 7 бодлого</span><span data-li="en">Millennium Prize Problems</span> →</a><div class="hero-stats">
       <div class="hstat">
         <div class="hstat-val">1</div>
         <div class="hstat-lbl"><span data-li="en">Published</span><span data-li="mn">Нийтлэгдсэн</span></div>
@@ -532,7 +532,7 @@ function setLang(l){
   document.querySelectorAll('.MN-lb').forEach(function(b){b.classList.toggle('MN-active', b.dataset.l===l);});
   try{localStorage.setItem('lang',l);}catch(e){}
 }
-(function(){var l='en';try{l=localStorage.getItem('lang')||'en';}catch(e){}setLang(l);})();
+(function(){var l='mn';try{l=localStorage.getItem('lang')||'mn';}catch(e){}setLang(l);})();
 </script>
 </body>
 </html>

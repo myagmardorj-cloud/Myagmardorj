@@ -196,6 +196,53 @@ sup,sub{font-size:.7em}
 .mesh,.grid-bg,.orb,.o1,.o2,.o3{display:none !important}
 
 </style>
+<style id="p1-extra">
+/* p1-extra: restored component styles */
+.container{max-width:1000px;margin:0 auto;padding:2rem 1.5rem}
+.section{margin-bottom:2.5rem}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:.6rem}
+.subtitle{color:var(--sub);margin-bottom:1.5rem}
+.file-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.file-header{display:flex;align-items:flex-start;gap:1rem;padding:1.1rem 1.25rem;cursor:pointer}
+.file-header:hover{background:var(--s2)}
+.file-icon{font-size:1.5rem;line-height:1}
+.file-meta{flex:1;min-width:0}
+.file-name{display:block;font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text);margin-bottom:.2rem}
+.file-desc{color:var(--sub);font-size:.88rem;margin-bottom:.5rem}
+.file-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.file-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.15rem .55rem;border:1px solid var(--border2);border-radius:20px;color:var(--cyan);background:rgba(0,212,255,.06)}
+.file-toggle{color:var(--muted);transition:transform .2s}
+.file-card.open .file-toggle{transform:rotate(180deg)}
+.file-body{display:none;border-top:1px solid var(--border)}
+.file-card.open .file-body{display:block}
+.file-body-inner{padding:1.1rem 1.25rem;overflow-x:auto}
+.code-block{position:relative;background:#05050c;border:1px solid var(--border);border-radius:8px;padding:1rem;margin:.75rem 0;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.78rem;line-height:1.6;color:var(--text);white-space:pre}
+.code-copy,.copy-btn{position:absolute;top:.5rem;right:.5rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.2rem .6rem;background:var(--s3);color:var(--cyan);border:1px solid var(--border2);border-radius:4px;cursor:pointer}
+.cm{color:var(--muted)}
+.citation-box{position:relative;background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto}
+.citation-box pre{margin:0;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--sub);white-space:pre-wrap}
+.calc-box{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1.5rem}
+.calc-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.calc-controls button,.calc-controls .pbtn{font-family:'JetBrains Mono',monospace;padding:.4rem .9rem;background:var(--s2);color:var(--text);border:1px solid var(--border2);border-radius:6px;cursor:pointer}
+.calc-controls button:hover,.calc-controls .active,.calc-controls button.active{background:rgba(0,212,255,.15);border-color:var(--cyan);color:var(--cyan)}
+.calc-result{margin-top:1rem;padding:1rem;background:var(--s2);border-radius:8px;font-family:'JetBrains Mono',monospace;color:var(--text)}
+.cr-label{color:var(--sub);font-size:.85rem}
+.run-btn{font-family:'JetBrains Mono',monospace;padding:.55rem 1.2rem;background:var(--cyan);color:#000;border:0;border-radius:6px;font-weight:600;cursor:pointer}
+.chart-container{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1.5rem}
+.chart-title{font-family:'Space Grotesk',sans-serif;font-size:.9rem;color:var(--sub);margin-bottom:.5rem}
+.road-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem}
+.road-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.15rem .6rem;border-radius:20px;margin-bottom:.5rem;border:1px solid var(--border2);color:var(--sub)}
+.tag-next{color:var(--cyan);border-color:var(--cyan)}.tag-future{color:var(--yellow);border-color:var(--yellow)}.tag-platform{color:var(--green);border-color:var(--green)}.tag-rh{color:var(--red);border-color:var(--red)}
+.finding{display:flex;gap:.9rem;padding:1rem 1.25rem;background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--muted);border-radius:8px}
+.finding.pos{border-left-color:var(--green)}.finding.neg{border-left-color:var(--red)}
+.fi{font-size:1.1rem;color:var(--green)}.ft{flex:1;color:var(--sub);font-size:.9rem}
+.ds{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rv{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--cyan);display:block}
+.pv{font-size:.8rem;color:var(--sub)}
+.formula-block{background:#05050c;border:1px solid var(--border);border-radius:8px;padding:1rem;font-family:'JetBrains Mono',monospace;color:var(--cyan);overflow-x:auto}
+.li{font-size:1.2rem}.lt{display:block;color:var(--text);font-weight:600}.ld{display:block;color:var(--muted);font-size:.8rem;font-family:'JetBrains Mono',monospace}
+</style>
+<link rel="stylesheet" href="mobile-review.css">
 </head>
 <body class="en">
 <nav class="MN">
@@ -414,6 +461,9 @@ https://zenodo.org/records/20077673</pre>
   }
   try{setLang(localStorage.getItem('lang')||'en')}catch(e){setLang('en')}
 })();
+</script>
+<script id="p1-extra-js">window.toggleFile=window.toggleFile||function(h){h.parentElement.classList.toggle('open')};
+window.copyText=window.copyText||function(id,b){var t=document.getElementById(id).innerText;try{navigator.clipboard.writeText(t)}catch(e){}if(b){var o=b.textContent;b.textContent='COPIED';setTimeout(function(){b.textContent=o},1500)}};
 </script>
 </body>
 </html>

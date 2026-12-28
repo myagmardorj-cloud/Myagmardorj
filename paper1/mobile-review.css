@@ -1,0 +1,22 @@
+@media(max-width:760px){
+ body :is(.wrap,.container,main,.section,.step-card,.step-text,.link-card,.file-card,section,article,div){min-width:0;overflow-wrap:anywhere}
+ body :is(.step-card,.link-card,div[style*="grid-template-columns"],.steps-grid,.links-grid,.file-grid,.files-grid,.stats-grid){grid-template-columns:minmax(0,1fr)!important}
+ body table{display:block;max-width:100%;overflow-x:auto}
+ body pre{max-width:100%;overflow:auto}
+ body :is(img,canvas,input,select){max-width:100%}
+ body .link-card{max-width:100%}
+}
+@media(max-width:760px){
+ body [style*="display:flex"]:has(>input),body span:has(>.MN-flink),body footer{flex-wrap:wrap!important}
+ body input{min-width:0!important}
+ body pre{white-space:pre-wrap;word-break:break-word}
+ body .MN-flink{white-space:normal}
+}
+
+.MN-mob{max-height:100vh;overflow-y:auto}
+@media(max-width:1100px){
+ .MN-links,.MN-sep,.MN-plat{display:none}
+ .MN-burger{display:flex}
+ .MN-btns{margin-left:auto}
+}
+@media(min-width:1101px){body{padding-top:88px!important}}

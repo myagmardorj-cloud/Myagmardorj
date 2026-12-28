@@ -12,12 +12,8 @@ Bug fixed (2026-05-13):
     zeros6.txt contains zeros1.txt as a subset (both start at T~14).
     Use --start to select a high-T block from zeros6.txt.
 
-Expected results (corrected):
-    zeros1    (T~14→74920):  Cohen d ≈ 1.674, 17/17 primes positive
-    zeros6_hi (T~600270+):   Cohen d ≈ 1.674, 17/17 primes positive
-    zeros_ht  (first 10K):   Cohen d ≈ 1.674, 17/17 primes positive
 """
-
+import re
 import sys
 import argparse
 import numpy as np
@@ -28,20 +24,37 @@ PRIMES = {2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59}
 TEST_X  = list(range(2, 60))
 
 def load_zeros(path, start=0, count=100000):
-    vals = []
-    with open(path) as f:
-        for i, line in enumerate(f):
-            if i < start:
+    if start < 0 or count <= 0:
+        raise ValueError("Invalid range")
+    vals, offset, seen = [], 0, 0
+    with open(path, encoding="utf-8-sig") as f:
+        for line in f:
+            m = re.search(r"gamma\s*-\s*([\d,]+)", line, re.I)
+            if m:
+                offset = int(m[1].replace(",", ""))
                 continue
-            if len(vals) >= count:
-                break
             try:
-                vals.append(float(line.strip()))
+                value = float(line.strip())
             except ValueError:
                 continue
-    if not vals:
-        raise ValueError(f"No numeric data found in {path} (start={start})")
+            seen += 1
+            if seen <= start:
+                continue
+            vals.append(value + offset)
+            if len(vals) == count:
+                break
+    if not vals or not np.isfinite(vals).all() or np.any(np.diff(vals)<=0):
+        raise ValueError("Expected finite, increasing zero heights")
     return np.array(vals)
+
+def cohen_d(a, b):
+    n, m = len(a), len(b)
+    if min(n,m)<2:
+        raise ValueError("Two observations per group required")
+    pooled = np.sqrt(((n-1)*np.var(a,ddof=1)+(m-1)*np.var(b,ddof=1))/(n+m-2))
+    if pooled == 0:
+        raise ValueError("Undefined effect size")
+    return (np.mean(a)-np.mean(b))/pooled
 
 def fx_compute(gamma, x_vals):
     results = {}
@@ -63,9 +76,7 @@ def analyze(gamma, label):
     mu_c  = np.mean(comp_vals)
     pos   = sum(1 for v in prime_vals if v > 0)
     _, pval = stats.ttest_ind(prime_vals, comp_vals)
-    pooled_std = np.std(prime_vals + comp_vals, ddof=1)
-    d = (mu_p - mu_c) / pooled_std if pooled_std > 0 else 0.0
-
+    d = cohen_d(prime_vals, comp_vals)
     print(f"\n{'='*60}")
     print(f"Dataset : {label}")
     print(f"N zeros : {N:,}  |  T_mid ≈ {T_mid:,.0f}")
@@ -73,7 +84,7 @@ def analyze(gamma, label):
     print(f"  μ f(prime)   = {mu_p:>10.2f}")
     print(f"  μ f(comp)    = {mu_c:>10.2f}")
     print(f"  Pos primes   = {pos}/{len(prime_vals)}")
-    print(f"  p-value      = {pval:.4e}")
+    print(f"  naive p-value= {pval:.4e}")
     print(f"  Cohen's d    = {d:.4f}")
     print(f"{'='*60}")
 
@@ -91,18 +102,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("zerofile", help="Path to Odlyzko zeros file")
     parser.add_argument("--start", type=int, default=0,
-                        help="Skip first N lines (use for zeros6 high-T block)")
+                        help="Skip first N numeric records (use for zeros6 high-T block)")
     parser.add_argument("--count", type=int, default=100000,
                         help="Number of zeros to load (default: 100000)")
     args = parser.parse_args()
 
     print(f"Loading {args.count:,} zeros from {args.zerofile} (start={args.start})...")
     gamma = load_zeros(args.zerofile, start=args.start, count=args.count)
-    label = f"{args.zerofile} [start={args.start}, N={args.count}]"
+    label = f"{args.zerofile} [start={args.start}, N={len(gamma)}]"
     analyze(gamma, label)
 
     print("\nNOTE: This is a computational observation.")
-    print("Not a proof of RH. Independent replication required.")
+    print("Not a proof of RH. Shared zeros make t-test independence uncertain.")
 
 if __name__ == "__main__":
     main()

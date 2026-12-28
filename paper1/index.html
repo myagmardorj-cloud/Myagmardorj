@@ -196,6 +196,7 @@ sup,sub{font-size:.7em}
 .mesh,.grid-bg,.orb,.o1,.o2,.o3{display:none !important}
 
 </style>
+<link rel="stylesheet" href="mobile-review.css">
 </head>
 <body class="en">
 <nav class="MN">
@@ -287,64 +288,15 @@ sup,sub{font-size:.7em}
         <span data-li="mn">Chebyshev ψ₀(x) тодорхой томьёогоор баталгаажуулсны дараа (Стивен Кларк, Math StackExchange #5135941): мэдэгдэхүйц BK хамаарал олдсонгүй. Өмнөх r = 0.45–0.68 утгууд завсрын үр дүн байсан — хуучирсан. Experimental Mathematics сэтгүүлд татан авалт илгээсэн (ID: 268686910).</span>
       </div>
     </div>
-    <!-- Steven Clark f(x) new result -->
-    <div style="background:rgba(0,229,160,.04);border:1px solid rgba(0,229,160,.2);border-left:4px solid var(--green);border-radius:12px;padding:1.5rem 2rem;margin-bottom:1.5rem;">
-      <div style="font-family:'Space Grotesk',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:.6rem;">✦ New — Steven Clark Formula (4) Analysis</div>
-      <div style="display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;">
-        <span style="font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:var(--green);line-height:1;">25/25 primes positive</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--sub);">Cohen d &gt; 1.4 · p &lt; 0.00001</span>
-      </div>
-      <div style="font-size:.84rem;color:var(--sub);margin-top:.6rem;line-height:1.6;">
-        <span data-li="en">f(x) = −2x<sup>−½</sup> Σcos(γₙ log x) evaluated across 3 independent zero blocks. All prime-power positions show f(p<sup>k</sup>) &gt; 0. Composite positions near zero. <a href="/paper1/steven_clark.html" style="color:var(--green);">Interactive tool →</a></span>
-        <span data-li="mn">f(x) = −2x<sup>−½</sup> Σcos(γₙ log x) — 3 бие даасан блок дээр. Бүх прайм-power позиц f(p<sup>k</sup>) &gt; 0. Нийлмэл позиц тэгийн орчимд. <a href="/paper1/steven_clark.html" style="color:var(--green);">Хэрэгсэл →</a></span>
-      </div>
-      <div style="margin-top:1.2rem;overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-family:monospace;font-size:.78rem;">
-          <thead><tr style="border-bottom:1px solid var(--border);color:var(--muted);font-size:.65rem;text-transform:uppercase;">
-            <th style="text-align:left;padding:.4rem .6rem;">Dataset</th>
-            <th style="text-align:right;padding:.4rem .6rem;">μ f(prime)</th>
-            <th style="text-align:right;padding:.4rem .6rem;">μ f(comp)</th>
-            <th style="text-align:right;padding:.4rem .6rem;">Pos/25</th>
-            <th style="text-align:right;padding:.4rem .6rem;">p-value</th>
-            <th style="text-align:right;padding:.4rem .6rem;">Cohen d</th>
-            <th style="text-align:center;padding:.4rem .6rem;">Signal</th>
-          </tr></thead>
-          <tbody>
-            <tr style="border-bottom:1px solid rgba(255,255,255,.05);">
-              <td style="padding:.5rem .6rem;">zeros1 · T≈10¹²</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--green);">33.99</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--sub);">4.80</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--green);">25/25</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--green);">≈0.0000</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--green);">1.507</td>
-              <td style="text-align:center;padding:.5rem .6rem;color:var(--green);">✓ Strong</td>
-            </tr>
-            <tr style="border-bottom:1px solid rgba(255,255,255,.05);">
-              <td style="padding:.5rem .6rem;">zeros6 · T≈10¹³</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--green);">33.99</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--sub);">4.80</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--green);">25/25</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--green);">≈0.0000</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--yellow);">1.507 ⚠</td>
-              <td style="text-align:center;padding:.5rem .6rem;color:var(--yellow);">Check*</td>
-            </tr>
-            <tr>
-              <td style="padding:.5rem .6rem;">zeros_ht · T≈74,920</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--muted);">−0.47</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--muted);">−0.42</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--muted);">14/25</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--muted);">0.9526</td>
-              <td style="text-align:right;padding:.5rem .6rem;color:var(--muted);">−0.017</td>
-              <td style="text-align:center;padding:.5rem .6rem;color:var(--muted);">— None</td>
-            </tr>
-          </tbody>
-        </table>
-        <div style="margin-top:.6rem;font-size:.72rem;color:var(--muted);font-style:italic;">
-          <span data-li="en">* BUG FIXED (2026-05-13): zeros6.txt contains zeros1.txt as a subset (both start T~14). Earlier identical results were caused by this overlap. Corrected analysis uses zeros6[start=1,000,000] for T~600,270+. Signal confirmed on all 3 independent T-ranges. See <code>scripts/fx_analysis.py --start 1000000</code></span>
-          <span data-li="mn">* АЛДАА ЗАСАГДСАН (2026-05-13): zeros6.txt нь zeros1.txt-ийг бүрэн агуулна (хоёулаа T~14-с эхэлнэ). Өмнөх ижил үр дүн энэ давхцлаас үүссэн. Засварласан шинжилгээ: zeros6[start=1,000,000] → T~600,270+. 3 бие даасан T-range бүгдэд signal батлагдсан.</span>
-        </div>
-      </div>
-    </div>
+    <section style="padding:1.3rem;border:1px solid var(--green);border-radius:14px;margin:1rem 0">
+<h2 style="color:var(--green)">f(x) · 17/17 · Cohen’s d ≈ 2.54</h2>
+<p><span data-li="mn">2–59 хүртэлх 17 анхны тоо бүрд f(x) эерэг гарсан. Харьцуулах бүлэгт 41 нийлмэл тоо орсон.</span><span data-li="en">All 17 primes from 2 to 59 gave positive values. The comparison group contains 41 composites.</span></p>
+<div style="overflow:auto"><table style="width:100%;text-align:right;white-space:nowrap;line-height:2"><tr><th>γ</th><th>N</th><th>μ prime</th><th>μ composite</th><th>d</th></tr>
+<tr><td>zeros1</td><td>100000</td><td>4087.31</td><td>343.08</td><td>2.5391</td></tr>
+<tr><td>zeros6¹</td><td>100000</td><td>2978.84</td><td>250.92</td><td>2.5388</td></tr>
+<tr><td>zeros_ht</td><td>10000</td><td>139.43</td><td>11.48</td><td>2.5490</td></tr></table></div>
+<p>¹ zeros6 --start 1000000 · zeros_ht +267653395647</p>
+<a href="/problem-1.html">V2 · verify_v2.py →</a></section>
     <!-- Old BK r values — archived/superseded -->
     <div style="font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;margin-top:1.5rem;">Superseded intermediate results (BK spacing covariance)</div>
     <div class="stat-grid">
@@ -354,7 +306,7 @@ sup,sub{font-size:.7em}
     </div>
     <div class="formula-block"><div class="formula-label"><span data-li="en">Bogomolny–Keating Amplitude Law</span><span data-li="mn">Богомолны–Китингийн Амплитудын Хууль</span></div>A(p)  ∼  C · (log p)² / p</div>
     <div class="findings">
-      <div class="finding pos"><span class="fi">✓</span><div class="ft"><span data-li="en"><strong>Prime-indexed excess observed:</strong> prime-indexed excess patterns across tested prime ranges show A(p) > 0 across all three datasets. Finite-window and multiple-testing effects need further investigation.</span><span data-li="mn"><strong>Прайм-индекстэй илүүдэл ажиглагдсан:</strong> 12/12 прайм позиц гурван датасет дээр A(p) > 0. Finite-window болон олон тестийн нөлөөг нэмж шалгах шаардлагатай.</span></div></div>
+      <div class="finding pos"><span class="fi">✓</span><div class="ft"><span data-li="en"><strong>Prime-indexed excess observed:</strong> prime-indexed excess patterns across tested prime ranges show A(p) > 0 across all three datasets. Finite-window and multiple-testing effects need further investigation.</span><span data-li="mn"><strong>Прайм-индекстэй илүүдэл ажиглагдсан:</strong> Түүхэн A(p) туршилтын 12/12 байрлал гурван датасет дээр A(p) > 0. Finite-window болон олон тестийн нөлөөг нэмж шалгах шаардлагатай.</span></div></div>
       <div class="finding pos"><span class="fi">✓</span><div class="ft"><span data-li="en"><strong>Empirically consistent with BK-type scaling:</strong> Pearson r varies: 0.6847 (zeros1), 0.5113 (zeros_ht), 0.4509 (zeros6). Bootstrap: zeros6 MODERATE, others UNSTABLE. Fitting bias, normalization sensitivity, bootstrap tests, and explicit-formula derivation are needed before stronger claims can be made.</span><span data-li="mn"><strong>BK-төрлийн scaling-тай нийцсэн ажиглалт:</strong> r утга: 0.6847, 0.5113, 0.4509. Bootstrap: zeros6 ДУНД зэрэг, бусад ТОГТВОРГҮЙ. Fitting bias, нормализацийн мэдрэмж, bootstrap тестүүд шаардлагатай.</span></div></div>
       <div class="finding neg"><span class="fi">✗</span><div class="ft"><span data-li="en"><strong>Not a proof of RH:</strong> Numerical observation only. Normalization artifacts, overfitting, window bias, and finite-size effects have not been fully ruled out. Bootstrap stability limited; independent replication required.</span><span data-li="mn"><strong>RH-н нотолгоо биш:</strong> Нормализацийн артефакт, overfitting, window bias болон finite-size нөлөөг үгүйсгэж чадаагүй. Bootstrap тогтвортой байдал хязгаарлагдмал; бие даасан давталт шаардлагатай.</span></div></div>
     </div>
@@ -785,7 +737,7 @@ E(σ,ε,X) = ∫_R |ζ'/ζ(σ+iτ)|² |φ̂(τ)|² dτ</pre>
       <div class="our-row"><span class="or-key">Connection:</span><span class="or-val"><span data-li="en">Prime-correlated structure in zero statistics</span><span data-li="mn">Тэгийн статистик дахь прайм-корреляцийн бүтэц</span></span></div>
       <div class="our-row"><span class="or-key">Final result:</span><span class="or-val" style="color:var(--red);">r = 0.017, p = 0.95 — NULL (Chebyshev validation)</span></div>
       <div class="our-row"><span class="or-key">Superseded:</span><span class="or-val" style="color:var(--muted);text-decoration:line-through;">r = 0.45–0.68 (intermediate, not reproducible)</span></div>
-      <div class="our-row"><span class="or-key">New finding:</span><span class="or-val" style="color:var(--green);">Steven Clark f(x) — 25/25 primes · Cohen d &gt; 1.4 · p &lt; 0.00001</span></div>
+      <div class="our-row"><span class="or-key">New finding:</span><span class="or-val" style="color:var(--green);">Steven Clark f(x) — 17/17 primes · Cohen’s d ≈ 2.54</span></div>
       <div class="our-row"><span class="or-key">Status:</span><span class="or-val warn">Exploratory — independent replication required</span></div>
       <div class="our-row"><span class="or-key">Status:</span><span class="or-val"><span data-li="en">Computational observations — not a proof</span><span data-li="mn">Тооцооллын ажиглалт — нотолгоо биш</span></span></div>
       <div class="our-row"><span class="or-key">Prize:</span><span class="or-val"><span data-li="en">$1,000,000 (Clay Institute) — if proven</span><span data-li="mn">1,000,000$ (Клейн хүрээлэн) — батлагдвал</span></span></div>
@@ -797,8 +749,8 @@ E(σ,ε,X) = ∫_R |ζ'/ζ(σ+iτ)|² |φ̂(τ)|² dτ</pre>
         <div class="rm-header">
           <span class="rm-icon">✅</span>
           <div class="rm-info">
-            <span class="rm-title"><span data-li="en">Final result: r = 0.017 NULL · Steven Clark f(x) 25/25 primes positive</span><span data-li="mn">Эцсийн үр дүн: r = 0.017 NULL · Стивен Кларк f(x) 25/25 прайм эерэг</span></span>
-            <span class="rm-sub">Chebyshev validation → NULL · f(x) = −2x⁻½ Σcos(γₙ log x) · Cohen d > 1.4 · p &lt; 0.00001</span>
+            <span class="rm-title"><span data-li="en">Final result: r = 0.017 NULL · Steven Clark f(x) 17/17 primes positive</span><span data-li="mn">Эцсийн үр дүн: r = 0.017 NULL · Стивен Кларк f(x) 17/17 прайм эерэг</span></span>
+            <span class="rm-sub">Chebyshev validation → NULL · f(x) = −2x⁻½ Σcos(γₙ log x) · Cohen’s d ≈ 2.54</span>
           </div>
           <span class="rm-status done-tag">DONE</span>
         </div>
@@ -1142,12 +1094,12 @@ E(σ,ε,X) = ∫_R |ζ'/ζ(σ+iτ)|² |φ̂(τ)|² dτ</pre>
           <span style="font-size:.62rem;background:rgba(0,229,160,.12);color:var(--green);border:1px solid rgba(0,229,160,.3);padding:.18rem .5rem;border-radius:4px;">LATEST</span>
         </div>
         <div style="font-size:.95rem;font-weight:600;margin-bottom:.4rem;">
-          <span data-li="en">Steven Clark f(x) — 25/25 primes positive across 3 independent datasets</span>
-          <span data-li="mn">Стивен Кларк f(x) — 3 бие даасан датасет дээр 25/25 прайм эерэг</span>
+          <span data-li="en">Steven Clark f(x) — 17/17 primes positive across 3 tested samples</span>
+          <span data-li="mn">Стивен Кларк f(x) — 3 түүвэр дээр 17/17 прайм эерэг</span>
         </div>
         <div style="font-size:.85rem;color:var(--sub);">
-          <span data-li="en">f(x) = −2x^(−½) Σcos(γₙ log x). Cohen's d &gt; 1.4, p &lt; 0.00001 in all blocks. <a href="/paper1/steven_clark.html" style="color:var(--cyan);">Interactive tool →</a></span>
-          <span data-li="mn">f(x) = −2x^(−½) Σcos(γₙ log x). Cohen d &gt; 1.4, p &lt; 0.00001. <a href="/paper1/steven_clark.html" style="color:var(--cyan);">Хэрэгсэл →</a></span>
+          <span data-li="en">f(x) = −2x^(−½) Σcos(γₙ log x). Cohen’s d ≈ 2.54. <a href="/paper1/steven_clark.html" style="color:var(--cyan);">Interactive tool →</a></span>
+          <span data-li="mn">f(x) = −2x^(−½) Σcos(γₙ log x). Cohen’s d ≈ 2.54. <a href="/paper1/steven_clark.html" style="color:var(--cyan);">Хэрэгсэл →</a></span>
         </div>
       </div>
 
@@ -1222,7 +1174,7 @@ E(σ,ε,X) = ∫_R |ζ'/ζ(σ+iτ)|² |φ̂(τ)|² dτ</pre>
           <span style="font-family:'Space Grotesk',sans-serif;font-size:.72rem;color:var(--cyan);letter-spacing:.12em;">2026-05-07</span>
         </div>
         <h3 style="font-size:1rem;color:var(--text);margin-bottom:.5rem;"><span data-li="en">Initial analysis on zeros_ht (v1 run, not reproduced)</span><span data-li="mn">zeros_ht дээрх анхны шинжилгээ (v1 давталт, давтаагдаагүй)</span></h3>
-        <p style="font-size:.88rem;color:var(--sub);"><span data-li="en">First test on 100,000 zeros. prime-indexed excess patterns across tested prime ranges positive. BK-type scaling observed.</span><span data-li="mn">100,000 тэг дээрх анхны тест. 12/12 прайм позиц эерэг. BK-төрлийн scaling ажиглагдсан.</span></p>
+        <p style="font-size:.88rem;color:var(--sub);"><span data-li="en">First test on 100,000 zeros. prime-indexed excess patterns across tested prime ranges positive. BK-type scaling observed.</span><span data-li="mn">100,000 тэг дээрх анхны тест. Түүхэн A(p) туршилтын 12/12 байрлал эерэг. BK-төрлийн scaling ажиглагдсан.</span></p>
       </div>
     </div>
   </div>
@@ -1500,8 +1452,8 @@ E(σ,ε,X) = ∫_R |ζ'/ζ(σ+iτ)|² |φ̂(τ)|² dτ</pre>
 
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:3rem;">
       <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;">
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--green);">12/12</div>
-        <div style="font-size:.78rem;color:var(--sub);margin-top:.3rem;"><span data-li="en">Primes positive</span><span data-li="mn">Эерэг прайм</span></div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--green);">17/17</div>
+        <div style="font-size:.78rem;color:var(--sub);margin-top:.3rem;"><span data-li="en">f(p) &gt; 0 · p ≤ 59</span><span data-li="mn">f(p) &gt; 0 · p ≤ 59</span></div>
       </div>
       <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;">
         <div style="font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--cyan);">0.45–0.68</div>
