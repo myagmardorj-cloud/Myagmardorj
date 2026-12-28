@@ -201,14 +201,14 @@ h2{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;margi
   <a href="/paper1/changelog.html">Changelog</a>
   <hr>
   <a href="/">← Platform</a>
-</div><aside style="position:relative;z-index:2;margin:30px auto 10px;max-width:1050px;background:#112c3b;padding:12px 16px;color:#c5d6e6;border-left:3px solid #5ed5c5;font:14px/1.6 system-ui"><span data-li="mn">Өмнөх судалгааны архив</span><span data-li="en">Previous research archive</span>　·　<a style="color:#76efd8" href="/research.html">V3.0 · <span data-li="mn">Туршилт</span><span data-li="en">Explorer</span> →</a>　<a style="color:#76efd8" href="/research/paper.html"><span data-li="mn">Шинэ өгүүлэл ба аудит</span><span data-li="en">Reanalysis · MN</span> →</a></aside>
+</div><div style="border-left:3px solid #efb35a;padding:12px 16px;background:#1d2435;color:#e2eaf7;font:15px/1.6 system-ui;margin:16px auto;max-width:1020px;overflow-wrap:anywhere"><span data-li="mn">Чебышёвын r = 0.017 нь архивын үр дүн. V3-д дахин тооцоогүй.</span><span data-li="en">Chebyshev r = 0.017 is an archived result. It was not reproduced in V3.</span> <span data-li="mn">Ижил код, параметрээр давтах зам тогтоогдоогүй тул V3-ийн дүгнэлт болон харьцуулах утгад ашиглаагүй.</span><span data-li="en">The original procedure and parameters could not be recovered. V3 excludes this result from its conclusions and benchmarks.</span> <a style="color:#75e2d2" href="/research/paper.html"><span data-li="mn">Арга зүй →</span><span data-li="en">Methods · MN →</span></a></div><aside style="position:relative;z-index:2;margin:30px auto 10px;max-width:1050px;background:#112c3b;padding:12px 16px;color:#c5d6e6;border-left:3px solid #5ed5c5;font:14px/1.6 system-ui"><span data-li="mn">Өмнөх судалгааны архив</span><span data-li="en">Previous research archive</span>　·　<a style="color:#76efd8" href="/research.html">V3.0 · <span data-li="mn">Туршилт</span><span data-li="en">Explorer</span> →</a>　<a style="color:#76efd8" href="/research/paper.html"><span data-li="mn">Шинэ өгүүлэл ба аудит</span><span data-li="en">Reanalysis · MN</span> →</a></aside>
 <div style="padding-top:56px;padding-bottom:52px;max-width:960px;margin:0 auto;padding-left:2rem;padding-right:2rem;">
 <div class="container" style="padding-top:3rem;">
   <div class="section">
     <div class="section-label"><span data-li="en">Interactive Charts</span><span data-li="mn">Интерактив графикууд</span></div>
     <h2><span data-li="en">Visualizing the Results</span><span data-li="mn">Үр дүнгийн дүрслэл</span></h2>
     <div class="chart-container"><div class="chart-title">BK Amplitude Law — A(p) vs B(p) = (log p)²/p</div><div id="chart-scatter" style="height:380px;"></div></div>
-    <div class="chart-container"><div class="chart-title"><span data-li="en">Correlation r across datasets</span><span data-li="mn">Датасет дээрх корреляци</span></div><div id="chart-bar" style="height:300px;"></div></div>
+    <div class="chart-container"><div class="chart-title"><span data-li="en">V3 · 12 prime lags vs. omitting k = 2</span><span data-li="mn">V3 · 12 анхны хоцрогдол ба k = 2-ыг хассан дүн</span></div><div id="chart-bar" style="height:320px;"></div><p style="font-size:.9rem;line-height:1.55;margin:12px 0;color:#c4cfdf"><span data-li="mn">zeros1 дээр k = 2-ыг оруулахад r = 0.6847, хасахад r = 0.4389 гарсан. Хоёр багана нь ижил өгөгдөл дээрх V3-ын хоёр тооцоог харуулна. Чебышёвын архивын үр дүнг энд оруулаагүй.</span><span data-li="en">For zeros1, r = 0.6847 with k = 2 and 0.4389 without it. The bars compare two V3 calculations on the same data. The archived Chebyshev result is excluded.</span></p></div>
     <div class="chart-container"><div class="chart-title"><span data-li="en">Prime excess A(p) — all 12 primes (zeros3)</span><span data-li="mn">12 прайм дээрх илүүдэл A(p) — zeros3</span></div><div id="chart-prime" style="height:320px;"></div></div>
   </div>
   
@@ -280,32 +280,17 @@ function initCharts(){
     legend:{font:{size:9,color:FONT_COLOR},bgcolor:'rgba(0,0,0,0)',x:.02,y:.98}
   },PC);
 
-  // Chart 2: Bar — Pearson r по датасет (superseded vs null)
-  Plotly.newPlot('chart-bar',[{
-    x:['zeros1','zeros_ht','zeros6','Final (Chebyshev)'],
-    y:[0.6847,0.5113,0.4509,0.017],
-    type:'bar',
-    text:['r=0.685','r=0.511','r=0.451','r=0.017 NULL'],
-    textposition:'outside',
-    textfont:{size:10},
-    marker:{color:['rgba(255,77,109,.55)','rgba(255,77,109,.45)','rgba(255,77,109,.4)','rgba(0,212,255,.7)'],
-            line:{color:['rgba(255,77,109,.8)','rgba(255,77,109,.7)','rgba(255,77,109,.6)','rgba(0,212,255,.9)'],width:1}},
-    hovertemplate:'%{x}: r=%{y:.4f}<extra></extra>'
-  }],{
-    ...BASE_LAYOUT,
-    yaxis:{...BASE_LAYOUT.yaxis,range:[0,0.88],title:{text:'Pearson r',font:{size:10,color:MUTED}}},
-    shapes:[{
-      type:'line',x0:-.5,x1:3.5,y0:.05,y1:.05,
-      line:{color:'rgba(255,209,102,.3)',dash:'dot',width:1.5}
-    }],
-    annotations:[{
-      x:3,y:.017,text:'← NULL',showarrow:false,
-      font:{size:10,color:CYAN},xanchor:'left',yanchor:'bottom'
-    },{
-      x:-.3,y:.055,text:'significance boundary',showarrow:false,
-      font:{size:9,color:'rgba(255,209,102,.5)'},xanchor:'left'
-    }]
-  },PC);
+  // Compare only like-for-like lag statistics. No significance threshold on r.
+
+  const files=['zeros1','zeros6','zeros_ht'];
+  const trace=(name,y,color)=>({name,x:files,y,type:'bar',marker:{color},
+    text:y.map(v=>v.toFixed(4)),textposition:'outside',textfont:{size:10,color:FONT_COLOR},
+    hovertemplate:'%{x} · r=%{y:.4f}<extra>%{fullData.name}</extra>'});
+  Plotly.newPlot('chart-bar',[
+    trace('k = 2 … 37 · 12 primes',[0.6847,0.4509,0.5114],'#4ecbb8'),
+    trace('k ≠ 2 · 11',[0.4389,-0.2229,-0.2938],'#e7ab5c')
+  ],{...BASE_LAYOUT,barmode:'group',legend:{orientation:'h',y:1.2,font:{size:10,color:FONT_COLOR}},
+  yaxis:{...BASE_LAYOUT.yaxis,range:[-0.52,0.91],title:{text:'Pearson r',font:{size:10,color:MUTED}}}},PC);
 
   // Chart 3: Bar — A(p) by prime
   Plotly.newPlot('chart-prime',[{

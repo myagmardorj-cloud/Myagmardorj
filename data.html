@@ -242,7 +242,13 @@ sup,sub{font-size:.7em}
 .formula-block{background:#05050c;border:1px solid var(--border);border-radius:8px;padding:1rem;font-family:'JetBrains Mono',monospace;color:var(--cyan);overflow-x:auto}
 .li{font-size:1.2rem}.lt{display:block;color:var(--text);font-weight:600}.ld{display:block;color:var(--muted);font-size:.8rem;font-family:'JetBrains Mono',monospace}
 </style>
-</head>
+<style>
+.steps .step-card{display:flex;align-items:flex-start;gap:.8rem;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.25rem}
+.step-n{flex-shrink:0;width:1.8rem;height:1.8rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:700;color:var(--cyan);background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.25)}
+.step-text{font-size:.85rem;color:var(--sub)}.step-text strong{display:block;color:var(--text);margin-bottom:.2rem}
+@media(max-width:850px){.steps{grid-template-columns:1fr!important}}
+.steps .step-text{min-width:0;overflow-wrap:anywhere;line-height:1.6}
+</style></head>
 <body class="en">
 <nav class="MN">
   <a href="/paper1/" class="MN-logo">Results</a>
