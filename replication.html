@@ -570,7 +570,7 @@ footer.MN-foot{
   <a href="/paper1/changelog.html">Changelog</a>
   <hr>
   <a href="/">← Platform</a>
-</div>
+</div><div style="border-left:3px solid #efb35a;padding:12px 16px;background:#1d2435;color:#e2eaf7;font:15px/1.6 system-ui;margin:16px auto;max-width:1020px;overflow-wrap:anywhere"><span data-li="mn">Чебышёвын r = 0.017 нь архивын үр дүн. V3-д дахин тооцоогүй.</span><span data-li="en">Chebyshev r = 0.017 is an archived result. It was not reproduced in V3.</span> <span data-li="mn">Ижил код, параметрээр давтах зам тогтоогдоогүй тул V3-ийн дүгнэлт болон харьцуулах утгад ашиглаагүй.</span><span data-li="en">The original procedure and parameters could not be recovered. V3 excludes this result from its conclusions and benchmarks.</span> <a style="color:#75e2d2" href="/research/paper.html"><span data-li="mn">Арга зүй →</span><span data-li="en">Methods · MN →</span></a></div>
 <div class="container">
 
 <div class="sec-label"><span data-li="en">Replication Guide</span><span data-li="mn">Хуулбарлах заавар</span></div>
@@ -628,10 +628,10 @@ for p in primes:
 <div class="step">
 <div class="step-num">STEP 4</div>
 <h3><span data-li="en">Our results (zeros1)</span><span data-li="mn">Манай үр дүн (zeros1)</span></h3>
-<pre>Dataset   r value   Bootstrap   Status
-zeros1    0.6847    UNSTABLE    superseded (null r=0.017 after Chebyshev)
-zeros_ht  0.5113    UNSTABLE    superseded
-zeros6    0.4509    MODERATE    preliminary</pre>
+<pre>Dataset   V3 r     omit k=2
+zeros1    0.6847    0.4389
+zeros_ht  0.5114   -0.2938
+zeros6    0.4509   -0.2229</pre>
 <div class="note"><span data-li="en">⚠️ These are preliminary observations. r values depend on normalization choice, window size, and prime selection.</span><span data-li="mn">⚠️ Эдгээр нь урьдчилсан ажиглалт. r утга нь нормчлолын сонголт, цонхны хэмжээ, анхны тооны сонголтоос хамаарна.</span></div>
 </div>
 

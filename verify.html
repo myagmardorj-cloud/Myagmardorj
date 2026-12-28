@@ -248,6 +248,16 @@ sup,sub{font-size:.7em}
 header{text-align:center;padding:3rem 0 2.5rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem;}
 h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
 </style>
+<style id="rc2-narrow">
+@media(max-width:700px){
+ body div{min-width:0;overflow-wrap:anywhere}
+ body div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+ body .rh-stat-row,body [style*="display:flex"]:has(>input),body span:has(>.MN-flink),body footer{flex-wrap:wrap!important}
+ body input,body canvas{min-width:0!important;max-width:100%}
+ body table,body pre{display:block;max-width:100%;overflow:auto}
+ body .MN-flink{white-space:normal}
+}
+</style>
 </head>
 <body class="en">
 <nav class="MN">
@@ -275,7 +285,7 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-backgr
   <a href="/roadmap.html"><span data-li="en">Roadmap</span><span data-li="mn">Зам</span></a>
   <a href="/contact.html"><span data-li="en">Contact</span><span data-li="mn">Холбоо</span></a>
   <a href="/paper1/"><span data-li="en">Research #001</span><span data-li="mn">Судалгаа #001</span></a>
-</div><aside style="position:relative;z-index:2;margin:30px auto 10px;max-width:1050px;background:#112c3b;padding:12px 16px;color:#c5d6e6;border-left:3px solid #5ed5c5;font:14px/1.6 system-ui"><a style="color:#76efd8" href="/research.html">V3.0 · <span data-li="mn">Туршилт</span><span data-li="en">Explorer</span> →</a>　<a style="color:#76efd8" href="/research/paper.html"><span data-li="mn">Шинэ өгүүлэл ба аудит</span><span data-li="en">Reanalysis · MN</span> →</a></aside>
+</div><div style="border-left:3px solid #efb35a;padding:12px 16px;background:#1d2435;color:#e2eaf7;font:15px/1.6 system-ui;margin:16px auto;max-width:1020px;overflow-wrap:anywhere"><span data-li="mn">Чебышёвын r = 0.017 нь архивын үр дүн. V3-д дахин тооцоогүй.</span><span data-li="en">Chebyshev r = 0.017 is an archived result. It was not reproduced in V3.</span> <span data-li="mn">Ижил код, параметрээр давтах зам тогтоогдоогүй тул V3-ийн дүгнэлт болон харьцуулах утгад ашиглаагүй.</span><span data-li="en">The original procedure and parameters could not be recovered. V3 excludes this result from its conclusions and benchmarks.</span> <a style="color:#75e2d2" href="/research/paper.html"><span data-li="mn">Арга зүй →</span><span data-li="en">Methods · MN →</span></a></div><aside style="position:relative;z-index:2;margin:30px auto 10px;max-width:1050px;background:#112c3b;padding:12px 16px;color:#c5d6e6;border-left:3px solid #5ed5c5;font:14px/1.6 system-ui"><a style="color:#76efd8" href="/research.html">V3.0 · <span data-li="mn">Туршилт</span><span data-li="en">Explorer</span> →</a>　<a style="color:#76efd8" href="/research/paper.html"><span data-li="mn">Шинэ өгүүлэл ба аудит</span><span data-li="en">Reanalysis · MN</span> →</a></aside>
 <div class="mesh"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 <div class="grid-bg"></div>
 
@@ -329,7 +339,7 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-backgr
       </tr>
     </tbody>
   </table>
-  <p style="font-size:.75rem;color:var(--sub);margin-top:.8rem;"><span data-li="en">Signal stability improves with N. Upload your file to compare.</span><div style="margin:.8rem 0;padding:.7rem .9rem;border:1px solid rgba(255,200,80,.35);background:rgba(255,200,80,.06);border-radius:8px;font-size:.8rem;line-height:1.6;"><strong>SUPERSEDED</strong> · <span data-li="en">These r values and bootstrap verdicts are earlier intermediate results (before Chebyshev ψ₀(x) validation). The final result is r = 0.017 (null). Shown for transparency and for comparing your own uploads.</span><span data-li="mn">Эдгээр r утга ба bootstrap дүгнэлт нь Chebyshev ψ₀(x) баталгаажуулалтаас өмнөх завсрын үр дүн. Эцсийн үр дүн: r = 0.017 (null). Ил тод байлгах болон таны өөрийн файлыг харьцуулахад үлдээв.</span></div><span data-li="mn">N нэмэгдэх тусам дохионы тогтвортой байдал сайжирна. Харьцуулахын тулд файлаа upload хийнэ үү.</span></p>
+  <p style="font-size:.75rem;color:var(--sub);margin-top:.8rem;"><span data-li="mn">Зайны ковариацын r нь сонгосон хоцрогдлоос хамаардаг. zeros6 дээр k = 2-ыг хасахад 0.4509-өөс −0.2229 болж өөрчлөгдөнө. BK хуулийг батлахад энэ сорил хангалтгүй.</span><span data-li="en">Spacing correlations depend on lag selection. Omitting k = 2 changes zeros6 from 0.4509 to −0.2229. This test cannot establish a BK law.</span></p>
 </div>
   <div class="upload-zone" id="drop-zone">
     <input type="file" id="file-input" accept=".txt,.dat,.csv">
@@ -343,7 +353,7 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-backgr
     <div class="config-box">
       <div class="config-label">Height T (approx)</div>
       <input type="number" id="height-T" value="74920" step="1">
-      <div style="font-size:.7rem;color:var(--muted);margin-top:.4rem;">zeros_ht≈74920 · zeros1≈10¹²</div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:.4rem;">zeros1 max ≈ 74921 · zeros_ht ≈ 2.677×10¹¹</div>
     </div>
     <div class="config-box">
       <div class="config-label">Max zeros to use</div>
@@ -574,7 +584,7 @@ document.getElementById('run-btn').addEventListener('click',function(){
 
   // Compare
 
-  document.getElementById('cmp-yours').textContent='r='+r_val.toFixed(4)+' (ref: 0.017)';
+  document.getElementById('cmp-yours').textContent='r='+r_val.toFixed(4);
 
   // Table
   const tbody=document.getElementById('prime-tbody');

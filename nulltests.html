@@ -242,6 +242,16 @@ sup,sub{font-size:.7em}
 .formula-block{background:#05050c;border:1px solid var(--border);border-radius:8px;padding:1rem;font-family:'JetBrains Mono',monospace;color:var(--cyan);overflow-x:auto}
 .li{font-size:1.2rem}.lt{display:block;color:var(--text);font-weight:600}.ld{display:block;color:var(--muted);font-size:.8rem;font-family:'JetBrains Mono',monospace}
 </style>
+<style id="rc2-narrow">
+@media(max-width:700px){
+ body div{min-width:0;overflow-wrap:anywhere}
+ body div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+ body .rh-stat-row,body [style*="display:flex"]:has(>input),body span:has(>.MN-flink),body footer{flex-wrap:wrap!important}
+ body input,body canvas{min-width:0!important;max-width:100%}
+ body table,body pre{display:block;max-width:100%;overflow:auto}
+ body .MN-flink{white-space:normal}
+}
+</style>
 </head>
 <body class="en">
 <nav class="MN">
@@ -294,7 +304,7 @@ sup,sub{font-size:.7em}
   <a href="/paper1/changelog.html">Changelog</a>
   <hr>
   <a href="/">← Platform</a>
-</div>
+</div><div style="border-left:3px solid #efb35a;padding:12px 16px;background:#1d2435;color:#e2eaf7;font:15px/1.6 system-ui;margin:16px auto;max-width:1020px;overflow-wrap:anywhere"><span data-li="mn">Чебышёвын r = 0.017 нь архивын үр дүн. V3-д дахин тооцоогүй.</span><span data-li="en">Chebyshev r = 0.017 is an archived result. It was not reproduced in V3.</span> <span data-li="mn">Ижил код, параметрээр давтах зам тогтоогдоогүй тул V3-ийн дүгнэлт болон харьцуулах утгад ашиглаагүй.</span><span data-li="en">The original procedure and parameters could not be recovered. V3 excludes this result from its conclusions and benchmarks.</span> <a style="color:#75e2d2" href="/research/paper.html"><span data-li="mn">Арга зүй →</span><span data-li="en">Methods · MN →</span></a></div>
 <div class="page-wrap">
 <div class="container" style="padding-top:3rem;">
   <div class="section">
@@ -348,7 +358,7 @@ sup,sub{font-size:.7em}
       </div>
     </div>
 
-    <div style="background:rgba(0,229,160,.04);border:1px solid rgba(0,229,160,.2);border-left:3px solid var(--green);padding:1.2rem 1.5rem;margin-top:1.5rem;"><div style="font-family:'Space Grotesk',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:.5rem;">FINAL RESULT — Chebyshev ψ₀(x) Validation</div><p style="font-size:.88rem;color:var(--sub);margin:0;">Following the explicit formula framework: A(p) vs ψ₀(p) correlation = <strong style="color:var(--cyan);">r = 0.017, p-val = 0.95</strong> — consistent with null results. The r=0.5113/0.6847/0.4509 values above are intermediate and superseded by this result.</p></div>
+<div style="border-left:3px solid #efb35a;padding:12px 16px;background:#1d2435;color:#e2eaf7;font:15px/1.6 system-ui;margin:16px auto;max-width:1020px;overflow-wrap:anywhere"><span data-li="mn">Зайны ковариацын r нь сонгосон хоцрогдлоос хамаардаг. zeros6 дээр k = 2-ыг хасахад 0.4509-өөс −0.2229 болж өөрчлөгдөнө. BK хуулийг батлахад энэ сорил хангалтгүй.</span><span data-li="en">Spacing correlations depend on lag selection. Omitting k = 2 changes zeros6 from 0.4509 to −0.2229. This test cannot establish a BK law.</span> <a style="color:#75e2d2" href="/research/paper.html"><span data-li="mn">Арга зүй →</span><span data-li="en">Methods · MN →</span></a></div>
 <div class="disclaimer">
       <span data-li="en">Null tests reduce the likelihood of false positives but do not prove the BK law. Independent replication is still needed.</span>
       <span data-li="mn">Null тестүүд худал эерэг гарах магадлалыг бууруулдаг боловч BK хуулийг нотолдоггүй. Бие даасан баталгаажуулалт хэвээр шаардлагатай.</span>

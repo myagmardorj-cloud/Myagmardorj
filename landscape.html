@@ -277,6 +277,16 @@ sup,sub{font-size:.7em}
 .pg.ann{background:rgba(240,180,41,.14);color:var(--gold);}
 .cards-src{font-size:.7rem;color:var(--muted);margin:.8rem 0 1.5rem;line-height:1.6;}
 </style>
+<style id="rc2-narrow">
+@media(max-width:700px){
+ body div{min-width:0;overflow-wrap:anywhere}
+ body div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+ body .rh-stat-row,body [style*="display:flex"]:has(>input),body span:has(>.MN-flink),body footer{flex-wrap:wrap!important}
+ body input,body canvas{min-width:0!important;max-width:100%}
+ body table,body pre{display:block;max-width:100%;overflow:auto}
+ body .MN-flink{white-space:normal}
+}
+</style>
 </head>
 <body class="en">
 <nav class="MN">
@@ -304,7 +314,7 @@ sup,sub{font-size:.7em}
   <a href="/roadmap.html"><span data-li="en">Roadmap</span><span data-li="mn">Зам</span></a>
   <a href="/contact.html"><span data-li="en">Contact</span><span data-li="mn">Холбоо</span></a>
   <a href="/paper1/"><span data-li="en">Research #001</span><span data-li="mn">Судалгаа #001</span></a>
-</div><aside style="position:relative;z-index:2;margin:30px auto 10px;max-width:1050px;background:#112c3b;padding:12px 16px;color:#c5d6e6;border-left:3px solid #5ed5c5;font:14px/1.6 system-ui"><a style="color:#76efd8" href="/research.html">V3.0 · <span data-li="mn">Туршилт</span><span data-li="en">Explorer</span> →</a>　<a style="color:#76efd8" href="/research/paper.html"><span data-li="mn">Шинэ өгүүлэл ба аудит</span><span data-li="en">Reanalysis · MN</span> →</a></aside>
+</div><div style="border-left:3px solid #efb35a;padding:12px 16px;background:#1d2435;color:#e2eaf7;font:15px/1.6 system-ui;margin:16px auto;max-width:1020px;overflow-wrap:anywhere"><span data-li="mn">Ландаугийн томьёоны гол гишүүн анхны тоо болон түүний зэрэг дээр эерэг байдаг. zeros1 түүвэрт f(4) &gt; f(7). Иймээс f(x)-ийн тэмдгээр анхны тоог ялгах боломжгүй. Энэ ажиглалтыг шинэ нээлт гэж үзээгүй.</span><span data-li="en">The leading term from Landau’s formula is positive at primes and their powers. In zeros1, f(4) &gt; f(7). The sign cannot identify primes. This pattern is expected from known theory.</span> <a style="color:#75e2d2" href="/research/paper.html"><span data-li="mn">Арга зүй →</span><span data-li="en">Methods · MN →</span></a></div><div style="border-left:3px solid #efb35a;padding:12px 16px;background:#1d2435;color:#e2eaf7;font:15px/1.6 system-ui;margin:16px auto;max-width:1020px;overflow-wrap:anywhere"><span data-li="mn">Чебышёвын r = 0.017 нь архивын үр дүн. V3-д дахин тооцоогүй.</span><span data-li="en">Chebyshev r = 0.017 is an archived result. It was not reproduced in V3.</span> <span data-li="mn">Ижил код, параметрээр давтах зам тогтоогдоогүй тул V3-ийн дүгнэлт болон харьцуулах утгад ашиглаагүй.</span><span data-li="en">The original procedure and parameters could not be recovered. V3 excludes this result from its conclusions and benchmarks.</span> <a style="color:#75e2d2" href="/research/paper.html"><span data-li="mn">Арга зүй →</span><span data-li="en">Methods · MN →</span></a></div><aside style="position:relative;z-index:2;margin:30px auto 10px;max-width:1050px;background:#112c3b;padding:12px 16px;color:#c5d6e6;border-left:3px solid #5ed5c5;font:14px/1.6 system-ui"><a style="color:#76efd8" href="/research.html">V3.0 · <span data-li="mn">Туршилт</span><span data-li="en">Explorer</span> →</a>　<a style="color:#76efd8" href="/research/paper.html"><span data-li="mn">Шинэ өгүүлэл ба аудит</span><span data-li="en">Reanalysis · MN</span> →</a></aside>
 <div class="mesh"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 <div class="grid-bg"></div>
 
@@ -341,7 +351,7 @@ sup,sub{font-size:.7em}
   <div class="section">
     <div class="sec-label"><span class="star">★</span> <span data-li="en">CLAY MILLENNIUM PRIZE — 7 problems (1 solved)</span><span data-li="mn">CLAY MILLENNIUM PRIZE — 7 бодлого (1 шийдэгдсэн)</span></div>
     <div class="clay-grid" id="clay-grid"></div>
-    <div style="margin:1rem 0;padding:.8rem 1rem;border:1px solid rgba(255,200,80,.35);background:rgba(255,200,80,.06);border-radius:8px;font-size:.85rem;color:#c9c9e0;line-height:1.7;"><strong>STATUS · Dec 2026</strong><br><span data-li="en">On Nov 20, 2026 Levent Alpöge (Anthropic) announced an AI-assisted Lean proof of the Riemann Hypothesis; independent checkers have accepted the formal verification. The Clay Institute called it historic (Dec 4) but has not accepted it or decided on the prize; its rules require publication and a waiting period. Our results are computational observations (BK null r = 0.017; f(x) prime signal) — they are not a proof and are not affected by this announcement.</span><span data-li="mn">2026.11.20-нд Levent Alpöge (Anthropic) Риманы таамаглалын AI-ийн тусламжтай Lean нотолгоог зарласан; бие даасан шалгагчид формал шалгалтыг хүлээн авсан. Clay хүрээлэн үүнийг түүхэн гэж нэрлэсэн (12.4) боловч хүлээн зөвшөөрөөгүй, шагналын талаар шийдвэр гаргаагүй; дүрмээр нийтлэл болон хүлээх хугацаа шаардлагатай. Бидний үр дүн нь тооцооллын ажиглалт (BK null r = 0.017; f(x) прайм дохио) бөгөөд нотолгоо биш, энэ зарлалд нөлөөлөхгүй.</span><br><a href="/rh_proof.html"><span data-li="en">Proof overview →</span><span data-li="mn">Нотолгооны тойм →</span></a></div>
+    <div style="margin:1rem 0;padding:.8rem 1rem;border:1px solid rgba(255,200,80,.35);background:rgba(255,200,80,.06);border-radius:8px;font-size:.85rem;color:#c9c9e0;line-height:1.7;"><strong>STATUS · Dec 2026</strong><br><span data-li="en">On Nov 20, 2026 Levent Alpöge (Anthropic) announced an AI-assisted Lean proof of the Riemann Hypothesis; independent checkers have accepted the formal verification. The Clay Institute called it historic (Dec 4) but has not accepted it or decided on the prize; its rules require publication and a waiting period. Our finite-sum study is separate from the announced proof.</span><span data-li="mn">2026.11.20-нд Levent Alpöge (Anthropic) Риманы таамаглалын AI-ийн тусламжтай Lean нотолгоог зарласан; бие даасан шалгагчид формал шалгалтыг хүлээн авсан. Clay хүрээлэн үүнийг түүхэн гэж нэрлэсэн (12.4) боловч хүлээн зөвшөөрөөгүй, шагналын талаар шийдвэр гаргаагүй; дүрмээр нийтлэл болон хүлээх хугацаа шаардлагатай. Бидний тоон туршилт уг нотолгооноос тусдаа.</span><br><a href="/rh_proof.html"><span data-li="en">Proof overview →</span><span data-li="mn">Нотолгооны тойм →</span></a></div>
   </div>
 
   <!-- CONJECTURES -->
@@ -408,8 +418,8 @@ sup,sub{font-size:.7em}
       <tbody>
         <tr><td>Problem</td><td>Riemann Hypothesis (#01)</td></tr>
         <tr><td>Connection</td><td><span data-li="en">Prime-indexed excess in zero spacing statistics</span><span data-li="mn">Тэгийн зайн статистик дахь прайм-индекстэй илүүдэл</span></td></tr>
-        <tr><td>Result</td><td class="good">r = 0.017 · null result (Chebyshev validated) · earlier r=0.9992 not reproducible</td></tr>
-        <tr><td><span data-li="en">Positioning</span><span data-li="mn">Байр суурь</span></td><td class="warn"><span data-li="en">Computational observation — empirically consistent with BK-type scaling</span><span data-li="mn">Тооцооллын ажиглалт — BK-төрлийн scaling-тай нийцсэн</span></td></tr>
+<tr><td>V3</td><td><span data-li="mn">Бүтэн файлд zeros1, zeros6, zeros_ht дарааллаар r = 0.6847, 0.4509, 0.5114. k = 2-ыг хасвал 0.4389, −0.2229, −0.2938.</span><span data-li="en">Full-file r for zeros1, zeros6 and zeros_ht is 0.6847, 0.4509 and 0.5114 respectively. Without k = 2 it is 0.4389, −0.2229 and −0.2938.</span></td></tr>
+<tr><td><span data-li="mn">Хязгаар</span><span data-li="en">Limit</span></td><td><span data-li="mn">Зайны ковариацын r нь сонгосон хоцрогдлоос хамаардаг. zeros6 дээр k = 2-ыг хасахад 0.4509-өөс −0.2229 болж өөрчлөгдөнө. BK хуулийг батлахад энэ сорил хангалтгүй.</span><span data-li="en">Spacing correlations depend on lag selection. Omitting k = 2 changes zeros6 from 0.4509 to −0.2229. This test cannot establish a BK law.</span></td></tr>
         <tr><td><span data-li="en">What it is NOT</span><span data-li="mn">Юу биш вэ</span></td><td class="bad"><span data-li="en">Not a confirmed theorem · Not a proof of RH</span><span data-li="mn">Батлагдсан теорем биш · RH-н нотолгоо биш</span></td></tr>
         <tr><td>Prize</td><td><span data-li="en">$1,000,000 (Clay Institute) — undecided</span><span data-li="mn">$1,000,000 (Клейн хүрээлэн) — шийдвэр гараагүй</span></td></tr>
         <tr><td><span data-li="en">RH status (Dec 2026)</span><span data-li="mn">RH-н төлөв (2026.12)</span></td><td class="warn"><span data-li="en">AI-assisted proof announced Nov 20, 2026 (Alpöge, Lean-verified) — Clay acceptance pending</span><span data-li="mn">AI-ийн тусламжтай нотолгоо 2026.11.20-нд зарлагдсан (Alpöge, Lean-аар шалгагдсан) — Clay-ийн хүлээн зөвшөөрөлт хүлээгдэж байна</span></td></tr>
@@ -586,12 +596,12 @@ document.addEventListener('DOMContentLoaded',function(){
     <div id="rh-bk" class="rh-panel">
       <div class="rh-sl"><label>C коэффициент</label><input type="range" min="0.5" max="5" step="0.1" value="3" id="rh-bc" oninput="rhBK()"><span id="rh-bc-o">3.0</span></div>
       <div class="rh-stat-row">
-        <div class="rh-stat"><div class="rh-stat-label">Pearson r</div><div class="rh-stat-val" id="rh-br">—</div></div>
-        <div class="rh-stat"><div class="rh-stat-label">Манай үр дүн</div><div class="rh-stat-val" style="color:#ff4d6d;">r=0.017</div></div>
+        <div class="rh-stat"><div class="rh-stat-label">Demo · Pearson r</div><div class="rh-stat-val" id="rh-br">—</div></div>
+<div class="rh-stat"><div class="rh-stat-label"><span data-li="mn">Өгөгдөл</span><span data-li="en">Input</span></div><div class="rh-stat-val"><span data-li="mn">Загвар</span><span data-li="en">Simulated</span></div></div>
         <div class="rh-stat"><div class="rh-stat-label">BK таамаглал</div><div class="rh-stat-val" style="font-size:.75rem;">A(p)~C·(log p)²/p</div></div>
       </div>
       <canvas class="rh-canvas" id="rh-cb" height="190"></canvas>
-      <p class="rh-note">Богомолны–Китинг (1996): A(p)≈C·(log p)²/p. Манай r=0.017 — корреляц байхгүй гэдгийг харуулна.</p>
+      <p class="rh-note"><span data-li="mn">Энд A-г B-ээс зориуд үүсгэсэн. C нь эерэг үржүүлэгч тул r-ийг өөрчлөхгүй. Бодит түүврийг V3 туршилтаас үзнэ үү.</span><span data-li="en">This demo constructs A from B. A positive scale C leaves r unchanged. See the V3 explorer for measured data.</span></p>
     </div>
   </div>
 </div>

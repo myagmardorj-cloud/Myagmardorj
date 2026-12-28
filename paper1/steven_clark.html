@@ -511,7 +511,7 @@ footer a { color: var(--cyan); text-decoration: none; }
 </div><aside style="position:relative;z-index:2;margin:30px auto 10px;max-width:1050px;background:#112c3b;padding:12px 16px;color:#c5d6e6;border-left:3px solid #5ed5c5;font:14px/1.6 system-ui"><span data-li="mn">Өмнөх судалгааны архив</span><span data-li="en">Previous research archive</span>　·　<a style="color:#76efd8" href="/research.html">V3.0 · <span data-li="mn">Туршилт</span><span data-li="en">Explorer</span> →</a>　<a style="color:#76efd8" href="/research/paper.html"><span data-li="mn">Шинэ өгүүлэл ба аудит</span><span data-li="en">Reanalysis · MN</span> →</a></aside>
 <header>
   <div class="header-eyebrow">Nexcore Research · Computational Number Theory</div>
-  <h1>Steven Clark <em>Formula</em> Analysis</h1>
+  <h1>Steven Clark <em>Formula</em> Analysis</h1><div style="border-left:3px solid #efb35a;padding:12px 16px;background:#1d2435;color:#e2eaf7;font:15px/1.6 system-ui;margin:16px auto;max-width:1020px;overflow-wrap:anywhere"><span data-li="mn">Ландаугийн томьёоны гол гишүүн анхны тоо болон түүний зэрэг дээр эерэг байдаг. zeros1 түүвэрт f(4) &gt; f(7). Иймээс f(x)-ийн тэмдгээр анхны тоог ялгах боломжгүй. Энэ ажиглалтыг шинэ нээлт гэж үзээгүй.</span><span data-li="en">The leading term from Landau’s formula is positive at primes and their powers. In zeros1, f(4) &gt; f(7). The sign cannot identify primes. This pattern is expected from known theory.</span> <a style="color:#75e2d2" href="/research/paper.html"><span data-li="mn">Арга зүй →</span><span data-li="en">Methods · MN →</span></a></div>
   <div class="header-sub">f(x) = −2x<sup>−½</sup> Σcos(γₙ log x) · Riemann Zeros · Prime-power Detection</div>
   <div class="formula-badge">ψ₀(x) Explicit Formula &amp; Prime vs Composite</div>
 </header>
@@ -554,10 +554,10 @@ footer a { color: var(--cyan); text-decoration: none; }
 
   <div class="finding green">
     <div class="find-num">Баталгаа</div>
-    <div class="find-title">Бүх prime-power дээр f(p^k) > 0</div>
+    <div class="find-title"><span data-li="mn">Анхны тооны зэрэг дээрх утга</span><span data-li="en">Values at prime powers</span></div>
     <div class="find-body">
-      Riemann zeros ашиглан тооцоолохоор prime болон prime-power орчимд f(x) <strong>spike</strong> гаргадаг.
-      Composite тоонуудын дээр утга тэгийн орчимд тэнэнэ. Steven Clark-н Figure (1)-ийн яг давталт.
+<span data-li="mn">Одоогийн түүврийн эерэг утгын тоог дээр харуулав. Энд k = 1 буюу анхны тоог хамруулсан.</span><span data-li="en">The counter above uses the current sample and includes primes (k = 1).</span>
+<span data-li="mn">V3-ийн үндсэн түүвэр 2–59 дэх 17 анхны тоо, 8 нийлмэл зэргийг тусад нь харуулна.</span><span data-li="en">The V3 analysis separates 17 primes and 8 higher prime powers from 2 to 59.</span>
     </div>
   </div>
 
@@ -594,7 +594,7 @@ footer a { color: var(--cyan); text-decoration: none; }
 
   <div class="finding gold">
     <div class="find-num">Үр дүн</div>
-    <div class="find-title">μ f(prime) ≫ μ f(composite) — Cohen's d тооцоолол</div>
+    <div class="find-title"><span data-li="mn">Хоёр бүлгийн дундаж ба Cohen’s d</span><span data-li="en">Group means and Cohen’s d</span></div>
     <div class="find-body" id="pvc-summary">Тооцоол товчийг дарна уу...</div>
   </div>
 
@@ -852,7 +852,7 @@ async function runFig1() {
     if (pk > xMax) break;
     const y = fClark(pk, gammas);
     ppX.push(pk); ppY.push(y);
-    ppLabels.push(k===1 ? `p=${p}` : k===2 ? `p=${p}²` : `p=${p}³`);
+    ppLabels.push(k===1 ? `p=${p}` : `${p}^${k} = ${pk}`);
   }
 
   showProgress(false);
@@ -862,10 +862,10 @@ async function runFig1() {
   const maxPP = Math.max(...ppY);
   const minPP = Math.min(...ppY);
   renderStats('stats-fig1', [
-    {lbl:'N Zeros', val:N, sub:'ашигласан', cls:''},
+    {lbl:'N Zeros', val:gammas.length, sub:'ашигласан', cls:''},
     {lbl:'Prime-powers', val:pps.filter(pp=>pp.pk<=xMax).length, sub:`x ≤ ${xMax}`, cls:'green'},
     {lbl:'f(p^k) > 0', val:`${posCount}/${pps.filter(pp=>pp.pk<=xMax).length}`, sub:'эерэг утга', cls:'green'},
-    {lbl:'Max f(p^k)', val:maxPP.toFixed(2), sub:`p=${ppX[ppY.indexOf(maxPP)]}`, cls:''},
+    {lbl:'Max f(p^k)', val:maxPP.toFixed(2), sub:`x=${ppX[ppY.indexOf(maxPP)]}`, cls:''},
   ]);
 
   destroyChart('fig1');
@@ -967,7 +967,7 @@ async function runPVC() {
   document.getElementById('pvc-summary').innerHTML =
     `μ f(prime) = <strong>${muP.toFixed(3)}</strong> · μ f(composite) = <strong>${muC.toFixed(3)}</strong> · ` +
     `Cohen's d = <strong>${d.toFixed(3)}</strong> (${d>0.8?'<span style="color:var(--green)">маш том нөлөө ✓</span>':d>0.5?'дунд нөлөө':'жижиг нөлөө'}). ` +
-    `N=${N} zeros ашиглан prime бүр дээр f(p) эерэг, composite дээр тэгийн орчимд.`;
+    `N=${gammas.length} · f(p) &gt; 0: ${posP}/${fpV.length} · f(composite) &gt; 0: ${posC}/${fcV.length}.`;
 
   // Scatter
   destroyChart('scatter');

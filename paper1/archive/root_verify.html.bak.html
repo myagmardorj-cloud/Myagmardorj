@@ -526,8 +526,8 @@ document.getElementById('run-btn').addEventListener('click',function(){
   document.getElementById('res-c').textContent=(r_val/Math.max(...Bp)).toFixed(2);
 
   // Compare
-  const ref={r:0.017,pos:'12/12',dataset:'zeros1'};
-  document.getElementById('cmp-yours').textContent='r='+r_val.toFixed(4)+' (ref: 0.017)';
+  // No fixed benchmark for a user-selected sample.
+  document.getElementById('cmp-yours').textContent='r='+r_val.toFixed(4);
 
   // Table
   const tbody=document.getElementById('prime-tbody');

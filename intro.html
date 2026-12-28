@@ -203,6 +203,16 @@ sup,sub{font-size:.7em}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 </style>
+<style id="rc2-narrow">
+@media(max-width:700px){
+ body div{min-width:0;overflow-wrap:anywhere}
+ body div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+ body .rh-stat-row,body [style*="display:flex"]:has(>input),body span:has(>.MN-flink),body footer{flex-wrap:wrap!important}
+ body input,body canvas{min-width:0!important;max-width:100%}
+ body table,body pre{display:block;max-width:100%;overflow:auto}
+ body .MN-flink{white-space:normal}
+}
+</style>
 </head>
 <body class="en">
 <nav class="MN">
@@ -230,7 +240,7 @@ sup,sub{font-size:.7em}
   <a href="/roadmap.html"><span data-li="en">Roadmap</span><span data-li="mn">Зам</span></a>
   <a href="/contact.html"><span data-li="en">Contact</span><span data-li="mn">Холбоо</span></a>
   <a href="/paper1/"><span data-li="en">Research #001</span><span data-li="mn">Судалгаа #001</span></a>
-</div>
+</div><div style="border-left:3px solid #efb35a;padding:12px 16px;background:#1d2435;color:#e2eaf7;font:15px/1.6 system-ui;margin:16px auto;max-width:1020px;overflow-wrap:anywhere"><span data-li="mn">Ландаугийн томьёоны гол гишүүн анхны тоо болон түүний зэрэг дээр эерэг байдаг. zeros1 түүвэрт f(4) &gt; f(7). Иймээс f(x)-ийн тэмдгээр анхны тоог ялгах боломжгүй. Энэ ажиглалтыг шинэ нээлт гэж үзээгүй.</span><span data-li="en">The leading term from Landau’s formula is positive at primes and their powers. In zeros1, f(4) &gt; f(7). The sign cannot identify primes. This pattern is expected from known theory.</span> <a style="color:#75e2d2" href="/research/paper.html"><span data-li="mn">Арга зүй →</span><span data-li="en">Methods · MN →</span></a></div>
 <div class="mesh"><div class="orb o1"></div><div class="orb o2"></div></div>
 <div class="grid-bg"></div>
 
@@ -281,13 +291,13 @@ sup,sub{font-size:.7em}
         <span data-li="mn">Алхам 2 — Юуг шалгасан вэ?</span>
       </div>
       <p style="font-size:.9rem;color:#9999b8;line-height:1.75;margin:0 0 .8rem;">
-        <span data-li="en">Three Odlyzko zero datasets at extreme heights (T ~ 10¹², 10¹³) were used to compute empirical A(p) values at prime lags p = 2, 3, 5, …, 37. These were then compared with the BK predictor B(p) = (log p)²/p using Pearson correlation.</span>
-        <span data-li="mn">Одлызкогийн гурван датасетийг өндөр T (~ 10¹², 10¹³) дээр ашиглаж прайм лаг p = 2, 3, 5, …, 37 дахь эмпирик A(p) утгыг тооцоолов. Үүнийг BK урьдчилсан утга B(p) = (log p)²/p-тай Pearson корреляцийн аргаар харьцуулав.</span>
+        <span data-li="en">Gap covariances were compared at 12 prime lags. The first 100,000 entries of zeros6 duplicate zeros1.</span>
+        <span data-li="mn">Гурван файлын зайны ковариацыг 12 анхны хоцрогдол дээр тооцов. zeros1-ийн бүх мөр zeros6-ийн эхэнд давхцдаг.</span>
       </p>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.25rem .7rem;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.18);color:#00d4ff;border-radius:6px;">zeros1 · T~10¹²</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.25rem .7rem;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.18);color:#00d4ff;border-radius:6px;">zeros_ht · T~74,920</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.25rem .7rem;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.18);color:#00d4ff;border-radius:6px;">zeros6 · T~10¹³</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.25rem .7rem;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.18);color:#00d4ff;border-radius:6px;">zeros1 · T ≤ 74,921</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.25rem .7rem;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.18);color:#00d4ff;border-radius:6px;">zeros_ht · T ≈ 2.677×10¹¹</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.25rem .7rem;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.18);color:#00d4ff;border-radius:6px;">zeros6 · T ≤ 1,132,491</span>
         <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.25rem .7rem;background:rgba(0,229,160,.05);border:1px solid rgba(0,229,160,.15);color:#00e5a0;border-radius:6px;">p = 2,3,5,7,11,13,17,19,23,29,31,37</span>
       </div>
     </div>
@@ -295,18 +305,18 @@ sup,sub{font-size:.7em}
     <!-- Step 3 -->
     <div style="background:rgba(14,14,28,.6);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1.5rem 2rem;margin-bottom:1rem;">
       <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#00d4ff;margin-bottom:.7rem;">
-        <span data-li="en">Step 3 — The Final Result</span>
-        <span data-li="mn">Алхам 3 — Эцсийн үр дүн</span>
+        <span data-li="en">Step 3 · Archived comparison</span>
+        <span data-li="mn">Алхам 3 · Архивын шалгалт</span>
       </div>
       <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:.8rem;">
         <div style="background:rgba(255,77,109,.06);border:1px solid rgba(255,77,109,.18);border-radius:10px;padding:.8rem 1.4rem;text-align:center;">
-          <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:#ff4d6d;line-height:1;">r = 0.017</div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:#5a5a7a;margin-top:.3rem;letter-spacing:.1em;">PEARSON r · NULL RESULT</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:#ff4d6d;line-height:1;">ψ₀(x)</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:#5a5a7a;margin-top:.3rem;letter-spacing:.1em;"><span data-li="mn">Чебышёв · Архив</span><span data-li="en">Chebyshev · Archive</span></div>
         </div>
         <div style="flex:1;min-width:200px;">
           <p style="font-size:.88rem;color:#9999b8;line-height:1.75;margin:0;">
-            <span data-li="en">After Chebyshev ψ₀(x) explicit-formula validation (credit: Steven Clark, Math StackExchange #5135941), no significant BK-type correlation was found. Earlier intermediate values (r = 0.45–0.68) were superseded.</span>
-            <span data-li="mn">Chebyshev ψ₀(x) тодорхой томьёогоор баталгаажуулсны дараа (Steven Clark, Math StackExchange #5135941), мэдэгдэхүйц BK-төрлийн корреляц олдсонгүй. Өмнөх завсрын утгууд (r = 0.45–0.68) хуучирсан гэж тооцогдов.</span>
+            <span data-li="en">Chebyshev r = 0.017 is an archived result. It was not reproduced in V3.</span>
+            <span data-li="mn">Чебышёвын r = 0.017 нь архивын үр дүн. V3-д дахин тооцоогүй.</span>
           </p>
         </div>
       </div>
@@ -315,19 +325,19 @@ sup,sub{font-size:.7em}
     <!-- Why null results matter -->
     <div style="background:rgba(0,229,160,.03);border:1px solid rgba(0,229,160,.12);border-left:3px solid #00e5a0;border-radius:0 12px 12px 0;padding:1.4rem 1.8rem;margin-bottom:1rem;">
       <div style="font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#00e5a0;margin-bottom:.6rem;">
-        <span data-li="en">Why "Not Found" Matters in Science</span>
-        <span data-li="mn">Яагаад "Олдсонгүй" гэсэн үр дүн шинжлэх ухаанд чухал вэ?</span>
+        <span data-li="en">What can we infer?</span>
+        <span data-li="mn">Ямар дүгнэлт хийж болох вэ?</span>
       </div>
       <p style="font-size:.88rem;color:#9999b8;line-height:1.75;margin:0;">
-        <span data-li="en">A null result — finding no significant effect — is scientifically valuable. It narrows the space of what is possible, prevents the research community from pursuing dead ends, and demonstrates honest, reproducible methodology. This result honestly reports r = 0.017 rather than claiming a false discovery.</span>
+        <span data-li="en">Spacing correlations depend on lag selection. Omitting k = 2 changes zeros6 from 0.4509 to −0.2229. This test cannot establish a BK law. The original procedure and parameters could not be recovered. V3 excludes this result from its conclusions and benchmarks.</span>
         <span data-li="mn">
-          Null буюу "хамаарал олдсонгүй" гэсэн үр дүн нь шинжлэх ухаанд маш чухал ач холбогдолтой:
+Хоёр өөр хэмжигдэхүүнийг тусад нь тайлбарлана.
           <br><br>
-          <strong style="color:#eeeef8;">① Боломжийн орон зайг хязгаарлана</strong> — Ямар арга хандлага ажиллахгүйг тогтоосноор судлаачид цаашдаа буруу замаар явахгүй.
+① Зайны ковариацын r нь сонгосон хоцрогдлоос хамаардаг. zeros6 дээр k = 2-ыг хасахад 0.4509-өөс −0.2229 болж өөрчлөгдөнө. BK хуулийг батлахад энэ сорил хангалтгүй.
           <br>
-          <strong style="color:#eeeef8;">② Шударга шинжлэх ухааны жишээ</strong> — r = 0.017 гэсэн үнэнийг мэдээлэх нь r = 0.68 гэсэн завсрын, тогтворгүй үр дүнг мэдээлэхээс хамаагүй үнэ цэнэтэй.
+② Ижил код, параметрээр давтах зам тогтоогдоогүй тул V3-ийн дүгнэлт болон харьцуулах утгад ашиглаагүй.
           <br>
-          <strong style="color:#eeeef8;">③ Давталтын чанар</strong> — Эдгээр үр дүнг хэн ч Одлызкогийн өгөгдөл дээр <code style="font-family:'JetBrains Mono',monospace;font-size:.82em;color:#00d4ff;">python scripts/analyze.py</code> ажиллуулж шалгах боломжтой.
+③ Зайны ковариацыг <code>python verify_v3.py</code> командаар давтана.
           <br>
           <strong style="color:#eeeef8;">④ Нийтлэлийн баримтжуулалт</strong> — Experimental Mathematics сэтгүүлд татан авалт илгээсэн нь шинжлэх ухааны ёс зүйн нэг хэсэг юм.
         </span>
@@ -349,7 +359,7 @@ sup,sub{font-size:.7em}
         <span style="color:#5a5a7a;">→</span>
         <span style="padding:.3rem .8rem;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);color:#00d4ff;border-radius:6px;">Pearson r</span>
         <span style="color:#5a5a7a;">→</span>
-        <span style="padding:.3rem .8rem;background:rgba(255,77,109,.07);border:1px solid rgba(255,77,109,.2);color:#ff4d6d;border-radius:6px;font-weight:700;">r = 0.017 · NULL</span>
+        <span style="padding:.3rem .8rem;background:rgba(255,77,109,.07);border:1px solid rgba(255,77,109,.2);color:#ff4d6d;border-radius:6px;font-weight:700;"><span data-li="mn">Хоцрогдлоос хамаарна</span><span data-li="en">Lag sensitive</span></span>
       </div>
       <p style="font-size:.78rem;color:#5a5a7a;margin:.8rem 0 0;line-height:1.6;">
         <span data-li="en">Honest computational observation. Not a proof of RH. Not a confirmed theorem. Open data, open code.</span>
@@ -392,7 +402,7 @@ sup,sub{font-size:.7em}
       <span data-li="en">The Riemann Hypothesis is one of the most famous and important problems in mathematics — specifically in number theory. It stood open for 167 years; in November 2026 an AI-assisted proof was announced (see status note below), but it is not yet accepted by the Clay Institute. It was proposed in 1859 by German mathematician Bernhard Riemann. In short, it expresses that the distribution of prime numbers follows a very precise regularity.</span>
       <span data-li="mn">Риманы таамаглал нь математикийн, тэр дундаа тооны онолын хамгийн алдартай, чухал таамаглалуудын нэг юм. Энэ нь 167 жил нээлттэй байсан бөгөөд 2026 оны 11-р сард AI-ийн тусламжтай нотолгоо зарлагдсан (доорх тэмдэглэлийг үз). Гэхдээ Clay хүрээлэн хараахан хүлээн зөвшөөрөөгүй байна. Энэхүү таамаглалыг 1859 онд Германы математикч Бернхард Риман дэвшүүлжээ. Товчхондоо, энэ нь ерөнхий тоонуудын тархалт маш нарийн зүй тогтолтой гэдгийг илэрхийлдэг.</span>
     </p>
-    <div style="margin:1rem 0;padding:.8rem 1rem;border:1px solid rgba(255,200,80,.35);background:rgba(255,200,80,.06);border-radius:8px;font-size:.85rem;color:#c9c9e0;line-height:1.7;"><strong>STATUS · Dec 2026</strong><br><span data-li="en">On Nov 20, 2026 Levent Alpöge (Anthropic) announced an AI-assisted Lean proof of the Riemann Hypothesis; independent checkers have accepted the formal verification. The Clay Institute called it historic (Dec 4) but has not accepted it or decided on the prize; its rules require publication and a waiting period. Our results are computational observations (BK null r = 0.017; f(x) prime signal) — they are not a proof and are not affected by this announcement.</span><span data-li="mn">2026.11.20-нд Levent Alpöge (Anthropic) Риманы таамаглалын AI-ийн тусламжтай Lean нотолгоог зарласан; бие даасан шалгагчид формал шалгалтыг хүлээн авсан. Clay хүрээлэн үүнийг түүхэн гэж нэрлэсэн (12.4) боловч хүлээн зөвшөөрөөгүй, шагналын талаар шийдвэр гаргаагүй; дүрмээр нийтлэл болон хүлээх хугацаа шаардлагатай. Бидний үр дүн нь тооцооллын ажиглалт (BK null r = 0.017; f(x) прайм дохио) бөгөөд нотолгоо биш, энэ зарлалд нөлөөлөхгүй.</span><br><a href="/rh_proof.html"><span data-li="en">Proof overview →</span><span data-li="mn">Нотолгооны тойм →</span></a></div>
+    <div style="margin:1rem 0;padding:.8rem 1rem;border:1px solid rgba(255,200,80,.35);background:rgba(255,200,80,.06);border-radius:8px;font-size:.85rem;color:#c9c9e0;line-height:1.7;"><strong>STATUS · Dec 2026</strong><br><span data-li="en">On Nov 20, 2026 Levent Alpöge (Anthropic) announced an AI-assisted Lean proof of the Riemann Hypothesis; independent checkers have accepted the formal verification. The Clay Institute called it historic (Dec 4) but has not accepted it or decided on the prize; its rules require publication and a waiting period. Our finite-sum study is separate from the announced proof.</span><span data-li="mn">2026.11.20-нд Levent Alpöge (Anthropic) Риманы таамаглалын AI-ийн тусламжтай Lean нотолгоог зарласан; бие даасан шалгагчид формал шалгалтыг хүлээн авсан. Clay хүрээлэн үүнийг түүхэн гэж нэрлэсэн (12.4) боловч хүлээн зөвшөөрөөгүй, шагналын талаар шийдвэр гаргаагүй; дүрмээр нийтлэл болон хүлээх хугацаа шаардлагатай. Бидний тоон туршилт уг нотолгооноос тусдаа.</span><br><a href="/rh_proof.html"><span data-li="en">Proof overview →</span><span data-li="mn">Нотолгооны тойм →</span></a></div>
 
     <!-- Үндсэн ойлголт -->
     <div style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#5a5a7a;letter-spacing:.1em;margin-bottom:.8rem;">
@@ -529,13 +539,13 @@ sup,sub{font-size:.7em}
         <span data-li="mn">Алхам 2 — Юуг шалгасан вэ?</span>
       </div>
       <p style="font-size:.92rem;color:#9999b8;line-height:1.8;">
-        <span data-li="en">Three Odlyzko zero datasets at extreme heights (T ~ 10¹², 10¹³) were used to compute empirical A(p) values at prime lags p = 2, 3, 5, …, 37. These were compared against the BK prediction B(p) = (log p)²/p using Pearson correlation.</span>
-        <span data-li="mn">Одлызкогийн гурван датасетийг өндөр T (~ 10¹², 10¹³) дээр ашиглаж прайм лаг p = 2, 3, 5, …, 37 дахь эмпирик A(p) утгыг тооцоолов. Үүнийг BK урьдчилсан утга B(p) = (log p)²/p-тай Pearson корреляцийн аргаар харьцуулав.</span>
+        <span data-li="en">Gap covariances were compared at 12 prime lags. The first 100,000 entries of zeros6 duplicate zeros1.</span>
+        <span data-li="mn">Гурван файлын зайны ковариацыг 12 анхны хоцрогдол дээр тооцов. zeros1-ийн бүх мөр zeros6-ийн эхэнд давхцдаг.</span>
       </p>
       <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.25rem .6rem;background:rgba(0,212,255,.08);color:#00d4ff;border:1px solid rgba(0,212,255,.2);border-radius:4px;">zeros1 · T~10¹²</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.25rem .6rem;background:rgba(0,212,255,.08);color:#00d4ff;border:1px solid rgba(0,212,255,.2);border-radius:4px;">zeros_ht · T~74,920</span>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.25rem .6rem;background:rgba(0,212,255,.08);color:#00d4ff;border:1px solid rgba(0,212,255,.2);border-radius:4px;">zeros6 · T~10¹³</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.25rem .6rem;background:rgba(0,212,255,.08);color:#00d4ff;border:1px solid rgba(0,212,255,.2);border-radius:4px;">zeros1 · T ≤ 74,921</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.25rem .6rem;background:rgba(0,212,255,.08);color:#00d4ff;border:1px solid rgba(0,212,255,.2);border-radius:4px;">zeros_ht · T ≈ 2.677×10¹¹</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.25rem .6rem;background:rgba(0,212,255,.08);color:#00d4ff;border:1px solid rgba(0,212,255,.2);border-radius:4px;">zeros6 · T ≤ 1,132,491</span>
         <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.25rem .6rem;background:rgba(77,159,255,.08);color:#4d9fff;border:1px solid rgba(77,159,255,.2);border-radius:4px;">p = 2,3,5,7,11,13,17,19,23,29,31,37</span>
       </div>
     </div>
@@ -543,26 +553,26 @@ sup,sub{font-size:.7em}
     <!-- Step 3 — Result -->
     <div style="background:rgba(255,77,109,.04);border:1px solid rgba(255,77,109,.2);border-radius:14px;padding:1.5rem;margin-bottom:1rem;">
       <div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#00d4ff;margin-bottom:.6rem;">
-        <span data-li="en">Step 3 — Final Result</span>
-        <span data-li="mn">Алхам 3 — Эцсийн үр дүн</span>
+        <span data-li="en">Step 3 · Archived comparison</span>
+        <span data-li="mn">Алхам 3 · Архивын шалгалт</span>
       </div>
       <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap;">
         <div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;color:#eeeef8;">r = 0.017</div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:#ff4d6d;letter-spacing:.1em;">PEARSON r · NULL RESULT</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;color:#eeeef8;">ψ₀(x)</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:#ff4d6d;letter-spacing:.1em;"><span data-li="mn">Чебышёв · Архив</span><span data-li="en">Chebyshev · Archive</span></div>
         </div>
       </div>
       <p style="font-size:.92rem;color:#9999b8;line-height:1.8;">
-        <span data-li="en">After Chebyshev ψ₀(x) explicit-formula validation (credit: Steven Clark, Math StackExchange #5135941), no significant BK-type correlation was found. Earlier intermediate values (r = 0.45–0.68) were superseded.</span>
-        <span data-li="mn">Chebyshev ψ₀(x) тодорхой томьёогоор баталгаажуулсны дараа (Steven Clark, Math StackExchange #5135941), мэдэгдэхүйц BK-төрлийн корреляц олдсонгүй. Өмнөх завсрын утгууд (r = 0.45–0.68) хуучирсан гэж тооцогдов.</span>
+        <span data-li="en">Chebyshev r = 0.017 is an archived result. It was not reproduced in V3.</span>
+        <span data-li="mn">Чебышёвын r = 0.017 нь архивын үр дүн. V3-д дахин тооцоогүй.</span>
       </p>
     </div>
 
     <!-- Why null matters -->
     <div style="background:rgba(0,229,160,.03);border:1px solid rgba(0,229,160,.15);border-radius:14px;padding:1.5rem;margin-bottom:1rem;">
       <div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#00e5a0;margin-bottom:.8rem;">
-        <span data-li="en">Why does a "null result" matter in science?</span>
-        <span data-li="mn">Яагаад "Олдсонгүй" гэсэн үр дүн шинжлэх ухаанд чухал вэ?</span>
+        <span data-li="en">What can we infer?</span>
+        <span data-li="mn">Ямар дүгнэлт хийж болох вэ?</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;">
         <div style="background:rgba(255,255,255,.03);border-radius:8px;padding:.8rem;">
@@ -571,11 +581,11 @@ sup,sub{font-size:.7em}
         </div>
         <div style="background:rgba(255,255,255,.03);border-radius:8px;padding:.8rem;">
           <div style="font-size:.8rem;color:#eeeef8;font-weight:600;margin-bottom:.3rem;">② <span data-li="en">Honest science</span><span data-li="mn">Шударга шинжлэх ухааны жишээ</span></div>
-          <div style="font-size:.82rem;color:#9999b8;"><span data-li="en">Reporting r = 0.017 is far more valuable than reporting unstable intermediate values.</span><span data-li="mn">r = 0.017 гэсэн үнэнийг мэдээлэх нь тогтворгүй завсрын үр дүн мэдээлэхээс хамаагүй үнэ цэнэтэй.</span></div>
+          <div style="font-size:.82rem;color:#9999b8;"><span data-li="mn">Ижил код, параметрээр давтах зам тогтоогдоогүй тул V3-ийн дүгнэлт болон харьцуулах утгад ашиглаагүй.</span><span data-li="en">The original procedure and parameters could not be recovered. V3 excludes this result from its conclusions and benchmarks.</span></div>
         </div>
         <div style="background:rgba(255,255,255,.03);border-radius:8px;padding:.8rem;">
           <div style="font-size:.8rem;color:#eeeef8;font-weight:600;margin-bottom:.3rem;">③ <span data-li="en">Reproducibility</span><span data-li="mn">Давталтын чанар</span></div>
-          <div style="font-size:.82rem;color:#9999b8;"><span data-li="en">Anyone can verify by running <code style="color:#00d4ff">python scripts/analyze.py</code> on the Odlyzko data.</span><span data-li="mn">Хэн ч <code style="color:#00d4ff">python scripts/analyze.py</code> ажиллуулж шалгах боломжтой.</span></div>
+          <div style="font-size:.82rem;color:#9999b8;"><span data-li="mn">V3-ийн зайны сорилыг python verify_v3.py командаар давтана.</span><span data-li="en">Run python verify_v3.py to reproduce the V3 spacing test.</span></div>
         </div>
         <div style="background:rgba(255,255,255,.03);border-radius:8px;padding:.8rem;">
           <div style="font-size:.8rem;color:#eeeef8;font-weight:600;margin-bottom:.3rem;">④ <span data-li="en">Publication ethics</span><span data-li="mn">Нийтлэлийн баримтжуулалт</span></div>
@@ -599,7 +609,7 @@ sup,sub{font-size:.7em}
         <span style="color:#5a5a7a;">→</span>
         <span style="color:#9999b8;">Pearson r</span>
         <span style="color:#5a5a7a;">→</span>
-        <span style="color:#ff4d6d;font-weight:700;">r = 0.017 · NULL</span>
+        <span style="color:#ff4d6d;font-weight:700;"><span data-li="mn">Хоцрогдлоос хамаарна</span><span data-li="en">Lag sensitive</span></span>
       </div>
     </div>
 
