@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXCORE · Riemann | V3.0</title><link rel="stylesheet" href="research/platform.css"></head>
+<body><main>
+<header><a class="logo" href="index.html">NEXCORE <em>/ 3.0</em></a><a href="landscape.html" data-m="7 бодлого" data-e="7 problems"></a><a href="research/paper.html" data-m="Өгүүлэл" data-e="Paper"></a><button id="lang">EN</button></header>
+<small>01 / 07　·　RIEMANN　 /　2026.12.28</small>
+<h1 data-m="Риманы тэгүүд ба анхны тоонууд" data-e="Zeta zeros and primes"></h1>
+<p data-m="Анхны тоо болон түүний зэрэг дээр нийлбэр яагаад өсдөг вэ? Өгөгдлийг сольж, хэмжсэн утгыг Ландаугийн томьёоны гол гишүүнтэй харьцуулаарай." data-e="Why do primes and their powers stand out? Compare the measured sum with the leading term derived from Landau’s formula."></p>
+<div class="tools"><label><span data-m="Түүвэр" data-e="Sample"></span><select id="sample"><option>zeros1</option><option>zeros6</option><option>zeros_ht</option></select></label><label><span data-m="Муж" data-e="Range"></span><select id="range"><option value="base">2 – 59</option><option value="extra">60 – 119</option></select></label><label><span data-m="Хэмжигдэхүүн" data-e="Quantity"></span><select id="mode"><option value="f" data-m="Нийлбэр f(x)" data-e="Sum f(x)"></option><option value="err" data-m="Зөрүү" data-e="Residual"></option></select></label></div>
+<div id="source"></div>
+<section><div id="metrics"></div><div class="scroll"><svg viewBox="0 0 940 280" id="plot" role="img" aria-label="f(x)"></svg></div>
+<div class="legend"><span class="prime" data-m="● Анхны тоо" data-e="● Prime"></span><span class="power" data-m="● Анхны тооны зэрэг (k ≥ 2)" data-e="● Prime power (k ≥ 2)"></span><span class="other" data-m="● Бусад" data-e="● Other"></span><span id="ref" data-m="━ Гол гишүүн" data-e="━ Leading term"></span></div>
+<label class="cursor">x <input type="range" id="x" min="2" max="59" value="4"></label><output id="read" aria-live="polite"></output>
+<details><summary data-m="Тоон хүснэгт" data-e="Data table"></summary><div class="scroll" id="rows"></div></details></section>
+<h2 data-m="Хамаарал хэр тогтвортой вэ?" data-e="How stable is the correlation?"></h2>
+<p data-m="Зэргэлдээ тэгүүдийн зайг k алхмаар зөрүүлж ковариацыг тооцов. Бүтэн файл дээр нэг k-г хасахад r хэр өөрчлөгдөхийг шалгана. Энэ шинжилгээ x-ийн мужаас үл хамаарна." data-e="We compare gap covariances at 12 prime lags with log²(k)/k. Drop one lag from the full file. This analysis is independent of the selected x range."></p>
+<section><div class="tools"><label><span data-m="Хасах k" data-e="Omit k"></span><select id="omit"></select></label><div id="compare"></div></div><p id="stability"></p><div id="blocks"></div><p data-m="Баганын утга нь сонгосон түүврийг дараалсан 10 хэсэгт хувааж тооцсон r. Эдгээр нь итгэлцлийн интервал биш." data-e="Each bar is r on one of ten consecutive blocks of the selected sample. The range is descriptive, not a confidence interval."></p></section>
+<h2 data-m="Нотолгооны хүрээ" data-e="Scope of the evidence"></h2>
+<p data-m="Энд зөвхөн өгөгдсөн тэгүүдийн төгсгөлөг нийлбэрийг шалгасан. zeros1 нь zeros6-ийн эхний 100,000 мөртэй ижил. f(x)-д zeros6-ийн эхний сая мөрийг алгассан. 60–119 нь нэмэлт туршилт. Шинэ теорем болон Риманы таамаглалын баталгаа гэж үзэх үндэсгүй." data-e="We check finite sums only. zeros1 is the first 100,000 rows of zeros6. The zeros6 sum skips one million entries. The range 60–119 is exploratory. These observations establish neither a new theorem nor RH."></p>
+<footer><a href="research/paper.html" data-m="Арга зүй ба аудит →" data-e="Methods and audit →"></a><a href="research/values.csv" download>CSV · 354</a><a href="research/results.json" download>JSON</a><a href="paper1/" data-m="Архив" data-e="Archive"></a></footer>
+</main><script src="research/results.js"></script><script src="research/platform.js"></script></body></html>
