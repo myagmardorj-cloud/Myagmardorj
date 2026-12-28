@@ -1,28 +1,48 @@
-name: Check HTML/JS
-
-on: [push]
+name: NEXCORE site and research checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 
 jobs:
-  check:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - name: Check JS syntax in HTML files
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check navigation and CSS on 24 pages
+        run: python -X utf8 check_site.py
+      - name: Check seven problem pages and inline JavaScript
         run: |
-          for f in *.html; do
-            echo "Checking $f..."
-            node -e "
-              const fs = require('fs');
-              const c = fs.readFileSync('$f', 'utf8');
-              const scripts = c.match(/<script>([\s\S]*?)<\/script>/g) || [];
-              scripts.forEach((s, i) => {
-                const js = s.replace(/<\/?script>/g, '');
-                try { new Function(js); console.log('  script', i+1, 'OK'); }
-                catch(e) { console.error('  ERROR in $f script', i+1, ':', e.message); process.exit(1); }
-              });
-            "
-          done
-          echo "All OK"
+          node <<'JS'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          for (let i = 1; i <= 7; i++) fs.accessSync('problem-' + i + '.html');
+          let pages = 0, scripts = 0;
+          for (const dir of ['.', 'paper1']) {
+            for (const name of fs.readdirSync(dir).filter(n => n.endsWith('.html'))) {
+              const file = dir + '/' + name;
+              const html = fs.readFileSync(file, 'utf8');
+              pages++;
+              for (const [,attrs,code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+                if (/\bsrc\s*=/i.test(attrs)) continue;
+                const type = attrs.match(/\btype\s*=\s*["']([^"']*)["']/i)?.[1];
+                if (type && !/^(text|application)\/(java|ecma)script$/i.test(type)) continue;
+                new vm.Script(code, {filename: file});
+                scripts++;
+              }
+            }
+          }
+          console.log(pages, 'pages;', scripts, 'inline scripts passed');
+          JS
+      - name: Verify all three input files
+        run: sha256sum --check DATA_SHA256.txt
+      - name: Install research dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Reproduce zeros1, zeros6 and zeros_ht
+        run: python verify_v2.py
