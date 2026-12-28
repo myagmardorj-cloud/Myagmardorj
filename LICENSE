@@ -1,35 +1,37 @@
-Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+Copyright (c) 2026 Myagmardorj Namnansuren, Nexcore LTD, Ulaanbaatar, Mongolia
 
-Copyright (c) 2026 Myagmardorj Namnansuren
-Nexcore LTD, Ulaanbaatar, Mongolia
+This repository uses two licenses, by type of content.
 
-You are free to:
-  Share — copy and redistribute the material in any medium or format
-  Adapt — remix, transform, and build upon the material
+1. SOFTWARE (MIT License)
+   Applies to source code: *.py, *.js, *.css, *.yml, and the code embedded in the web pages.
 
-Under the following terms:
-  Attribution — You must give appropriate credit to the original author
-    (Myagmardorj Namnansuren), provide a link to this repository,
-    and indicate if changes were made. You may not imply that the
-    licensor endorses you or your use.
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
 
-    Required citation format:
-      Namnansuren, M. (2026). Numerical Observations on Prime-Correlated
-      Structure in High Riemann Zero Blocks. Zenodo.
-      https://doi.org/10.5281/zenodo.20077673
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
 
-  NonCommercial — You may not use the material for commercial purposes.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
 
-  No additional restrictions — You may not apply legal terms or
-    technological measures that legally restrict others from doing
-    anything the license permits.
+2. TEXT, FIGURES AND DERIVED DATA (Creative Commons Attribution 4.0 International, CC BY 4.0)
+   Applies to the manuscript, web page text, figures, and the result tables
+   (research/results.json, research/values.csv). Full text:
+   https://creativecommons.org/licenses/by/4.0/legalcode
 
-Notices:
-  You do not have to comply with the license for elements of the
-  material in the public domain or where your use is permitted by an
-  applicable exception or limitation.
+   You may share and adapt this material for any purpose, including commercially,
+   provided you give appropriate credit, link to the license, and indicate changes.
 
-  No warranties are given. The license may not give you all of the
-  permissions necessary for your intended use.
-
-Full license text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+3. THIRD-PARTY DATA
+   The zeros of the Riemann zeta function are from A. Odlyzko's tables
+   (https://www-users.cse.umn.edu/~odlyzko/zeta_tables/) and remain subject to
+   their original terms. They are not relicensed here.

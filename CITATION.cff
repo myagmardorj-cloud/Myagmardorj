@@ -12,7 +12,9 @@ authors:
     affiliation: Nexcore LTD, Ulaanbaatar, Mongolia
 version: "3.0"
 date-released: "2026-12-28"
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 repository-code: https://github.com/myagmardorj-cloud/Myagmardorj
 url: https://research.nexcore.ltd
 doi: 10.5281/zenodo.25706260
