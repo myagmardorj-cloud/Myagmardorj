@@ -197,6 +197,53 @@ sup,sub{font-size:.7em}
 .mesh,.grid-bg,.orb,.o1,.o2,.o3{display:none !important}
 
 </style>
+<style id="page-restore">
+:root{--blue:#4d9fff;}
+@keyframes oa{to{transform:translate(120px,150px)}}
+@keyframes ob{to{transform:translate(-80px,-120px)}}
+.hero{padding:8rem 0 5rem;border-bottom:1px solid var(--border);margin-bottom:5rem;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem;opacity:0;animation:up .6s ease forwards .1s;}
+.eyebrow::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--cyan);animation:blink 3s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin-bottom:1.2rem;opacity:0;animation:up .6s ease forwards .2s;}
+.hero-title .hl{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:1rem;color:var(--sub);max-width:540px;line-height:1.7;opacity:0;animation:up .6s ease forwards .3s;margin-bottom:2rem;}
+.hero-stats{display:flex;gap:2.5rem;opacity:0;animation:up .6s ease forwards .4s;}
+.hstat{border-left:2px solid var(--border2);padding-left:1.2rem;}
+.hstat-val{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--cyan);line-height:1;}
+.hstat-lbl{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:.3rem;}
+.paper-card{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem;transition:all .25s;position:relative;overflow:hidden;}
+.paper-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,.03),transparent);opacity:0;transition:opacity .3s;}
+.paper-card:hover{border-color:rgba(0,212,255,.25);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4);}
+.paper-card:hover::before{opacity:1;}
+.paper-meta{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem;flex-wrap:wrap;}
+.paper-num{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted);background:var(--s2);border:1px solid var(--border);padding:.2rem .55rem;border-radius:4px;}
+.paper-tag{font-family:'JetBrains Mono',monospace;font-size:.62rem;padding:.2rem .55rem;border-radius:4px;}
+.tag-nt{background:rgba(0,212,255,.1);color:var(--cyan);border:1px solid rgba(0,212,255,.2);}
+.tag-pub{background:rgba(0,229,160,.08);color:var(--green);border:1px solid rgba(0,229,160,.2);}
+.paper-date{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted);margin-left:auto;}
+.paper-title{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:.6rem;line-height:1.3;letter-spacing:-.02em;}
+.paper-authors{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);margin-bottom:.8rem;}
+.paper-abstract{font-size:.9rem;color:var(--sub);line-height:1.65;margin-bottom:1.2rem;}
+.paper-results{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.result-pill{font-family:'JetBrains Mono',monospace;font-size:.65rem;padding:.2rem .65rem;background:var(--s2);border:1px solid var(--border);color:var(--sub);border-radius:100px;}
+.result-pill.good{border-color:rgba(0,229,160,.25);color:var(--green);}
+.paper-links{display:flex;gap:.6rem;flex-wrap:wrap;}
+.plink{font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.3rem .8rem;border-radius:7px;text-decoration:none;transition:all .2s;border:1px solid var(--border);color:var(--sub);}
+.plink:hover{border-color:rgba(0,212,255,.3);color:var(--cyan);background:rgba(0,212,255,.05);}
+.plink.primary{background:linear-gradient(135deg,rgba(0,85,255,.3),rgba(0,212,255,.2));border-color:rgba(0,212,255,.3);color:var(--cyan);}
+.coming-card{background:var(--s2);border:1px dashed rgba(255,255,255,.08);border-radius:16px;padding:2rem;margin-bottom:1.5rem;opacity:.5;}
+.coming-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--muted);margin-bottom:.4rem;}
+.coming-sub{font-size:.85rem;color:var(--muted);}
+.about-box{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:5rem;display:flex;gap:2rem;align-items:flex-start;}
+.about-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue));display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;flex-shrink:0;}
+.about-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.3rem;}
+.about-role{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);margin-bottom:.6rem;}
+.about-bio{font-size:.88rem;color:var(--sub);line-height:1.65;}
+@media(max-width:600px){.hero-stats{flex-wrap:wrap;gap:1.5rem;}.about-box{flex-direction:column;}.paper-date{margin-left:0;}}
+
+</style>
 </head>
 <body class="en">
 <nav class="MN">
@@ -478,5 +525,14 @@ sup,sub{font-size:.7em}
 </footer>
 <style>.MN-flink{font-size:.65rem;color:#7070a0;text-decoration:none;padding:2px 5px;border-radius:4px;border-bottom:2px solid transparent;transition:color .15s}.MN-flink:hover{color:#9999b8}.MN-flink.MN-active{color:#00d4ff;border-bottom-color:#00d4ff}</style>
 <script>(function(){var path=window.location.pathname.replace(/\/$/,"").replace(/\/index\.html$/,"/");document.querySelectorAll(".MN-flink").forEach(function(a){var h=(a.getAttribute("href")||"").replace(/\/$/,"").replace(/\/index\.html$/,"/");if(h&&h===path)a.classList.add("MN-active")})})();</script>
+<script id="lang-js">
+function setLang(l){
+  document.body.classList.remove('en','mn');
+  document.body.classList.add(l);
+  document.querySelectorAll('.MN-lb').forEach(function(b){b.classList.toggle('MN-active', b.dataset.l===l);});
+  try{localStorage.setItem('lang',l);}catch(e){}
+}
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en';}catch(e){}setLang(l);})();
+</script>
 </body>
 </html>

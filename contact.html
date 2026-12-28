@@ -197,6 +197,25 @@ sup,sub{font-size:.7em}
 .mesh,.grid-bg,.orb,.o1,.o2,.o3{display:none !important}
 
 </style>
+<style id="page-restore">
+.sub{color:var(--sub);margin-bottom:2rem;font-size:.95rem;}
+.form-box{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:2rem;}
+.field{margin-bottom:1.2rem;}
+.success{display:none;text-align:center;padding:2.5rem 1rem;}
+.success-icon{font-size:2.5rem;margin-bottom:1rem;}
+.success h2{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;margin-bottom:.5rem;}
+.success p{color:var(--sub);font-size:.9rem;}
+.alt-links{margin-top:1.5rem;padding:1.2rem;background:var(--s2);border-radius:10px;border:1px solid var(--border);}
+.alt-links p{color:var(--sub);font-size:.85rem;margin:0;}
+.alt-links a{color:var(--cyan);text-decoration:none;}
+.error-msg{color:#ff4d6d;font-size:.8rem;margin-top:.3rem;display:none;font-family:'JetBrains Mono',monospace;}
+
+label{display:block;font-family:'JetBrains Mono',monospace;font-size:.64rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;}
+input,textarea,select{width:100%;background:var(--s2);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.7rem 1rem;color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;appearance:none;}
+input:focus,textarea:focus,select:focus{border-color:rgba(0,212,255,.4);background:rgba(255,255,255,.03);}
+select option{background:#0e0e1c;color:var(--text);}
+textarea{min-height:130px;resize:vertical;line-height:1.6;}
+</style>
 </head>
 <body class="en">
 <nav class="MN">
@@ -273,11 +292,11 @@ sup,sub{font-size:.7em}
       <div class="field">
         <label for="topic"><span data-li="en">Topic</span><span data-li="mn">Сэдэв</span></label>
         <select id="topic" name="topic">
-          <option value="replication"><span data-li="en">Replication / Verification</span><span data-li="mn">Давталт / Баталгаажуулалт</span></option>
-          <option value="question"><span data-li="en">Research Question</span><span data-li="mn">Судалгааны асуулт</span></option>
-          <option value="collaboration"><span data-li="en">Collaboration</span><span data-li="mn">Хамтын ажиллагаа</span></option>
-          <option value="press"><span data-li="en">Press / Media</span><span data-li="mn">Хэвлэл мэдээлэл</span></option>
-          <option value="other"><span data-li="en">Other</span><span data-li="mn">Бусад</span></option>
+          <option value="replication">Replication / Verification · Давталт / Баталгаажуулалт</option>
+          <option value="question">Research Question · Судалгааны асуулт</option>
+          <option value="collaboration">Collaboration · Хамтын ажиллагаа</option>
+          <option value="press">Press / Media · Хэвлэл мэдээлэл</option>
+          <option value="other">Other · Бусад</option>
         </select>
       </div>
 
@@ -392,5 +411,49 @@ sup,sub{font-size:.7em}
 </footer>
 <style>.MN-flink{font-size:.65rem;color:#7070a0;text-decoration:none;padding:2px 5px;border-radius:4px;border-bottom:2px solid transparent;transition:color .15s}.MN-flink:hover{color:#9999b8}.MN-flink.MN-active{color:#00d4ff;border-bottom-color:#00d4ff}</style>
 <script>(function(){var path=window.location.pathname.replace(/\/$/,"").replace(/\/index\.html$/,"/");document.querySelectorAll(".MN-flink").forEach(function(a){var h=(a.getAttribute("href")||"").replace(/\/$/,"").replace(/\/index\.html$/,"/");if(h&&h===path)a.classList.add("MN-active")})})();</script>
+<script id="lang-js">
+function setLang(l){
+  document.body.classList.remove('en','mn');
+  document.body.classList.add(l);
+  document.querySelectorAll('.MN-lb').forEach(function(b){b.classList.toggle('MN-active', b.dataset.l===l);});
+  try{localStorage.setItem('lang',l);}catch(e){}
+}
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en';}catch(e){}setLang(l);})();
+</script>
+<script id="page-js">
+document.getElementById('contact-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var name = document.getElementById('name').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var msg = document.getElementById('message').value.trim();
+  var valid = true;
+  document.getElementById('err-name').style.display = name ? 'none' : 'block'; if(!name) valid=false;
+  document.getElementById('err-email').style.display = (email && email.includes('@')) ? 'none' : 'block'; if(!email || !email.includes('@')) valid=false;
+  document.getElementById('err-msg').style.display = msg ? 'none' : 'block'; if(!msg) valid=false;
+  if(!valid) return;
+  var btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span data-li="en">Sending...</span><span data-li="mn">Илгээж байна...</span>';
+  setLang(localStorage.getItem('lang')||'en');
+  try {
+    var res = await fetch(this.action, {
+      method: 'POST',
+      body: new FormData(this),
+      headers: {Accept: 'application/json'}
+    });
+    if(res.ok){
+      this.style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Error — try again';
+    }
+  } catch(err){
+    btn.disabled = false;
+    btn.textContent = 'Network error — try again';
+  }
+});
+
+</script>
 </body>
 </html>

@@ -197,6 +197,15 @@ sup,sub{font-size:.7em}
 .mesh,.grid-bg,.orb,.o1,.o2,.o3{display:none !important}
 
 </style>
+<style id="page-restore">
+:root{--gold:#f0b429;}
+.road-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+.road-tag{font-family:'JetBrains Mono',monospace;font-size:.62rem;padding:.18rem .5rem;border-radius:4px;display:inline-block;margin-bottom:.6rem;}
+.tag-rh{background:rgba(0,212,255,.1);color:var(--cyan);border:1px solid rgba(0,212,255,.2);}
+.tag-platform{background:rgba(168,85,247,.1);color:#a855f7;border:1px solid rgba(168,85,247,.2);}
+.tag-next{background:rgba(0,229,160,.1);color:var(--green);border:1px solid rgba(0,229,160,.2);}
+.tag-future{background:rgba(240,180,41,.1);color:var(--gold);border:1px solid rgba(240,180,41,.2);}
+</style>
 </head>
 <body class="en">
 <nav class="MN">
@@ -236,8 +245,8 @@ sup,sub{font-size:.7em}
 <div class="road-card">
   <span class="road-tag tag-rh">PUBLISHED</span>
   <h3><span data-li="en">Paper #001 — Riemann Hypothesis</span><span data-li="mn">Өгүүлэл #001 — Риманы таамаглал</span></h3>
-  <p><span data-li="en">Prime-correlated structure in high Riemann zero blocks. Preliminary r = 0.45–0.68. Submitted to Experimental Mathematics.</span>
-  <span data-li="mn">Өндөр Риман тэгийн блок дахь прайм-корреляцийн бүтэц. Урьдчилсан r = 0.45–0.68. Experimental Mathematics-д илгээгдсэн.</span></p>
+  <p><span data-li="en">Prime-correlated structure in high Riemann zero blocks. Preliminary r = 0.45–0.68 was superseded: final r = 0.017 (null) after Chebyshev validation. Submitted to Experimental Mathematics.</span>
+  <span data-li="mn">Өндөр Риман тэгийн блок дахь прайм-корреляцийн бүтэц. Урьдчилсан r = 0.45–0.68 хүчингүй болсон: Chebyshev баталгаажуулалтын дараах эцсийн r = 0.017 (null). Experimental Mathematics-д илгээгдсэн.</span></p>
   <p><a href="/paper1/" style="color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:.8rem;">→ Open archive</a></p>
 </div>
 
@@ -355,5 +364,14 @@ sup,sub{font-size:.7em}
 </footer>
 <style>.MN-flink{font-size:.65rem;color:#7070a0;text-decoration:none;padding:2px 5px;border-radius:4px;border-bottom:2px solid transparent;transition:color .15s}.MN-flink:hover{color:#9999b8}.MN-flink.MN-active{color:#00d4ff;border-bottom-color:#00d4ff}</style>
 <script>(function(){var path=window.location.pathname.replace(/\/$/,"").replace(/\/index\.html$/,"/");document.querySelectorAll(".MN-flink").forEach(function(a){var h=(a.getAttribute("href")||"").replace(/\/$/,"").replace(/\/index\.html$/,"/");if(h&&h===path)a.classList.add("MN-active")})})();</script>
+<script id="lang-js">
+function setLang(l){
+  document.body.classList.remove('en','mn');
+  document.body.classList.add(l);
+  document.querySelectorAll('.MN-lb').forEach(function(b){b.classList.toggle('MN-active', b.dataset.l===l);});
+  try{localStorage.setItem('lang',l);}catch(e){}
+}
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en';}catch(e){}setLang(l);})();
+</script>
 </body>
 </html>

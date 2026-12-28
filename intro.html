@@ -197,6 +197,12 @@ sup,sub{font-size:.7em}
 .mesh,.grid-bg,.orb,.o1,.o2,.o3{display:none !important}
 
 </style>
+<style id="page-restore">
+@keyframes oa{to{transform:translate(120px,150px)}}
+@keyframes ob{to{transform:translate(-80px,-120px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+</style>
 </head>
 <body class="en">
 <nav class="MN">
@@ -668,5 +674,14 @@ sup,sub{font-size:.7em}
 </footer>
 <style>.MN-flink{font-size:.65rem;color:#7070a0;text-decoration:none;padding:2px 5px;border-radius:4px;border-bottom:2px solid transparent;transition:color .15s}.MN-flink:hover{color:#9999b8}.MN-flink.MN-active{color:#00d4ff;border-bottom-color:#00d4ff}</style>
 <script>(function(){var path=window.location.pathname.replace(/\/$/,"").replace(/\/index\.html$/,"/");document.querySelectorAll(".MN-flink").forEach(function(a){var h=(a.getAttribute("href")||"").replace(/\/$/,"").replace(/\/index\.html$/,"/");if(h&&h===path)a.classList.add("MN-active")})})();</script>
+<script id="lang-js">
+function setLang(l){
+  document.body.classList.remove('en','mn');
+  document.body.classList.add(l);
+  document.querySelectorAll('.MN-lb').forEach(function(b){b.classList.toggle('MN-active', b.dataset.l===l);});
+  try{localStorage.setItem('lang',l);}catch(e){}
+}
+(function(){var l='en';try{l=localStorage.getItem('lang')||'en';}catch(e){}setLang(l);})();
+</script>
 </body>
 </html>
