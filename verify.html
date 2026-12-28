@@ -300,20 +300,20 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-backgr
   </header>
 
   <div class="steps">
-    <div class="step-card"><div class="step-n">1</div><div class="step-text"><strong>Upload zeros</strong>Odlyzko zero file (one number per line, imaginary parts γₙ)</div></div>
-    <div class="step-card"><div class="step-n">2</div><div class="step-text"><strong>Configure</strong>Select primes to test and normalization height T</div></div>
-    <div class="step-card"><div class="step-n">3</div><div class="step-text"><strong>Run & compare</strong>Get r, p-value, scatter plot — compare with published results</div></div>
+    <div class="step-card"><div class="step-n">1</div><div class="step-text"><strong><span data-li="en">Upload zeros</span><span data-li="mn">Тэгийн файл оруулах</span></strong><span data-li="en">Odlyzko zero file (one number per line, imaginary parts γₙ)</span><span data-li="mn">Одлызкогийн тэгийн файл (мөр бүрт нэг тоо, γₙ хокурин хэсгүүд)</span></div></div>
+    <div class="step-card"><div class="step-n">2</div><div class="step-text"><strong><span data-li="en">Configure</span><span data-li="mn">Тохируулах</span></strong><span data-li="en">Select primes to test and normalization height T</span><span data-li="mn">Шалгах анхны тоонууд болон норм өндөр T-г сонгоно</span></div></div>
+    <div class="step-card"><div class="step-n">3</div><div class="step-text"><strong><span data-li="en">Run & compare</span><span data-li="mn">Ажиллуулж харьцуулах</span></strong><span data-li="en">Get r, p-value, scatter plot — compare with published results</span><span data-li="mn">r, p-утга, сарнилын график авч нийтлэгдсэн үр дүнтэй харьцуулна</span></div></div>
   </div>
 
   <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:2rem;">
-  <div style="font-family:'Space Grotesk',sans-serif;font-size:.65rem;letter-spacing:.15em;color:var(--cyan);text-transform:uppercase;margin-bottom:1rem;">Known bootstrap results</div>
+  <div style="font-family:'Space Grotesk',sans-serif;font-size:.65rem;letter-spacing:.15em;color:var(--cyan);text-transform:uppercase;margin-bottom:1rem;"><span data-li="en">Known bootstrap results</span><span data-li="mn">Мэдэгдэж буй bootstrap үр дүн</span></div>
   <table style="width:100%;font-size:.82rem;border-collapse:collapse;">
     <thead><tr style="color:var(--sub);font-size:.72rem;border-bottom:1px solid var(--border);">
-      <th style="text-align:left;padding:.4rem .5rem;font-weight:500;">Dataset</th>
+      <th style="text-align:left;padding:.4rem .5rem;font-weight:500;"><span data-li="en">Dataset</span><span data-li="mn">Өгөгдлийн сан</span></th>
       <th style="text-align:center;padding:.4rem .5rem;font-weight:500;">N</th>
       <th style="text-align:center;padding:.4rem .5rem;font-weight:500;">r</th>
-      <th style="text-align:center;padding:.4rem .5rem;font-weight:500;">Bootstrap</th>
-      <th style="text-align:center;padding:.4rem .5rem;font-weight:500;">Verdict</th>
+      <th style="text-align:center;padding:.4rem .5rem;font-weight:500;"><span data-li="en">Bootstrap</span><span data-li="mn">Bootstrap</span></th>
+      <th style="text-align:center;padding:.4rem .5rem;font-weight:500;"><span data-li="en">Verdict</span><span data-li="mn">Дүгнэлт</span></th>
     </tr></thead>
     <tbody>
       <tr style="border-bottom:1px solid var(--border);">
@@ -344,23 +344,23 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-backgr
   <div class="upload-zone" id="drop-zone">
     <input type="file" id="file-input" accept=".txt,.dat,.csv">
     <div class="upload-icon">📂</div>
-    <div class="upload-title" id="upload-title">Drop Odlyzko zero file here</div>
-    <div class="upload-sub">or click to browse</div>
-    <div class="upload-hint">Format: one γₙ per line (plain text). Example: zeros_ht, zeros1, zeros6 from Odlyzko's site (zeros2/3/4 on their server).</div>
+    <div class="upload-title" id="upload-title"><span data-li="en">Drop Odlyzko zero file here</span><span data-li="mn">Одлызкогийн тэгийн файлыг энд чирж оруулна уу</span></div>
+    <div class="upload-sub"><span data-li="en">or click to browse</span><span data-li="mn">эсвэл дарж файлаа сонгоно уу</span></div>
+    <div class="upload-hint"><span data-li="en"><span data-li="en">Format: one γₙ per line (plain text). Example: zeros_ht, zeros1, zeros6 from Odlyzko's site (zeros2/3/4 on their server).</span><span data-li="mn">Формат: мөр бүрт нэг γₙ (энгийн текст). Жишээ: Одлызкогийн сайтын zeros_ht, zeros1, zeros6 (zeros2/3/4 нь тэдний серверт).</span></span><span data-li="mn">Формат: мөр бүрт нэг γₙ (энгийн текст). Жишээ: Одлызкогийн сайтын zeros_ht, zeros1, zeros6 (zeros2/3/4 нь тэдний серверт).</span></div>
   </div>
 
   <div class="config-row">
     <div class="config-box">
-      <div class="config-label">Height T (approx)</div>
+      <div class="config-label"><span data-li="en">Height T (approx)</span><span data-li="mn">Өндөр T (ойролцоо)</span></div>
       <input type="number" id="height-T" value="74920" step="1">
       <div style="font-size:.7rem;color:var(--muted);margin-top:.4rem;">zeros1 max ≈ 74921 · zeros_ht ≈ 2.677×10¹¹</div>
     </div>
     <div class="config-box">
-      <div class="config-label">Max zeros to use</div>
+      <div class="config-label"><span data-li="en">Max zeros to use</span><span data-li="mn">Ашиглах тэгийн дээд тоо</span></div>
       <input type="number" id="max-zeros" value="10000" step="1000">
     </div>
     <div class="config-box">
-      <div class="config-label">Primes to test</div>
+      <div class="config-label"><span data-li="en">Primes to test</span><span data-li="mn">Шалгах анхны тоонууд</span></div>
       <select id="prime-set">
         <option value="12">First 12 (2..37)</option>
         <option value="8">First 8 (2..19)</option>
@@ -376,7 +376,7 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-backgr
     <span data-li="en">⚡ Bootstrap (200×)</span><span data-li="mn">⚡ Bootstrap шалгалт</span>
   </button>
   <!--replaced-->
-    ▶ Run BK Analysis
+    ▶ <span data-li="en">Run BK Analysis</span><span data-li="mn">BK шинжилгээг ажиллуулах</span>
   </button>
 
   <div class="log-box" id="log-box"></div>
@@ -387,14 +387,14 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-backgr
     <div class="r-banner">
       <div class="r-big">
         <div class="rv" id="res-r">—</div>
-        <div class="rl">Pearson r</div>
+        <div class="rl"><span data-li="en">Pearson r</span><span data-li="mn">Пирсоны r</span></div>
       </div>
       <div class="r-divider"></div>
       <div class="r-stats">
-        <div class="r-stat"><div class="rs-label">p-value</div><div class="rs-val" id="res-pv">—</div></div>
-        <div class="r-stat"><div class="rs-label">Primes positive</div><div class="rs-val" id="res-pos">—</div></div>
-        <div class="r-stat"><div class="rs-label">Zeros used</div><div class="rs-val" id="res-n">—</div></div>
-        <div class="r-stat"><div class="rs-label">C ≈ A/B ratio</div><div class="rs-val" id="res-c">—</div></div>
+        <div class="r-stat"><div class="rs-label"><span data-li="en">p-value</span><span data-li="mn">p-утга</span></div><div class="rs-val" id="res-pv">—</div></div>
+        <div class="r-stat"><div class="rs-label"><span data-li="en">Primes positive</span><span data-li="mn">Эерэг анхны тоо</span></div><div class="rs-val" id="res-pos">—</div></div>
+        <div class="r-stat"><div class="rs-label"><span data-li="en">Zeros used</span><span data-li="mn">Ашигласан тэг</span></div><div class="rs-val" id="res-n">—</div></div>
+        <div class="r-stat"><div class="rs-label"><span data-li="en">C ≈ A/B ratio</span><span data-li="mn">C ≈ A/B харьцаа</span></div><div class="rs-val" id="res-c">—</div></div>
       </div>
     </div>
 
@@ -403,11 +403,11 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-backgr
       <div style="overflow-x:auto;margin-bottom:1rem;">
         <table style="width:100%;font-size:.8rem;border-collapse:collapse;">
           <thead><tr style="color:var(--sub);font-family:'Space Grotesk',sans-serif;font-size:.65rem;letter-spacing:.08em;">
-            <th style="text-align:left;padding:.4rem .6rem;border-bottom:1px solid var(--border);">Dataset</th>
+            <th style="text-align:left;padding:.4rem .6rem;border-bottom:1px solid var(--border);"><span data-li="en">Dataset</span><span data-li="mn">Өгөгдлийн сан</span></th>
             <th style="text-align:center;padding:.4rem .6rem;border-bottom:1px solid var(--border);">N</th>
             <th style="text-align:center;padding:.4rem .6rem;border-bottom:1px solid var(--border);">r</th>
-            <th style="text-align:center;padding:.4rem .6rem;border-bottom:1px solid var(--border);">Bootstrap mean r</th>
-            <th style="text-align:center;padding:.4rem .6rem;border-bottom:1px solid var(--border);">Verdict</th>
+            <th style="text-align:center;padding:.4rem .6rem;border-bottom:1px solid var(--border);"><span data-li="en">Bootstrap mean r</span><span data-li="mn">Bootstrap дундаж r</span></th>
+            <th style="text-align:center;padding:.4rem .6rem;border-bottom:1px solid var(--border);"><span data-li="en">Verdict</span><span data-li="mn">Дүгнэлт</span></th>
           </tr></thead>
           <tbody>
             <tr style="border-bottom:1px solid var(--border);">
@@ -435,31 +435,31 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-backgr
         </table>
       </div>
       <div style="display:flex;align-items:center;gap:1rem;background:var(--surface2);border-radius:10px;padding:.8rem 1rem;">
-        <div style="font-size:.8rem;color:var(--sub);">Your result:</div>
+        <div style="font-size:.8rem;color:var(--sub);"><span data-li="en">Your result:</span><span data-li="mn">Таны үр дүн:</span></div>
         <div class="cmp-r match" id="cmp-yours" style="font-size:1.4rem;font-weight:700;color:var(--cyan);">—</div>
       </div>
     </div>
 
     <div class="chart-box">
-      <div class="chart-label">A(p) vs B(p) = (log p)²/p — BK amplitude scaling</div>
+      <div class="chart-label"><span data-li="en">A(p) vs B(p) = (log p)²/p — BK amplitude scaling</span><span data-li="mn">A(p) ба B(p) = (log p)²/p — BK далайцын масштаб</span></div>
       <div id="scatter-chart" style="height:340px;"></div>
     </div>
 
     <div class="chart-box">
-      <div class="chart-label">Prime excess A(p) at each prime</div>
+      <div class="chart-label"><span data-li="en">Prime excess A(p) at each prime</span><span data-li="mn">Анхны тоо бүрийн илүүдэл A(p)</span></div>
       <div id="bar-chart" style="height:280px;"></div>
     </div>
 
     <div class="chart-box">
-      <div class="chart-label">Prime data table</div>
+      <div class="chart-label"><span data-li="en">Prime data table</span><span data-li="mn">Анхны тооны өгөгдлийн хүснэгт</span></div>
       <table class="prime-table">
-        <thead><tr><th>p</th><th>B(p) = (log p)²/p</th><th>A(p) observed</th><th>R(p) = A/B</th><th>Excess</th></tr></thead>
+        <thead><tr><th>p</th><th>B(p) = (log p)²/p</th><th><span data-li="en">A(p) observed</span><span data-li="mn">A(p) ажиглагдсан</span></th><th>R(p) = A/B</th><th><span data-li="en">Excess</span><span data-li="mn">Илүүдэл</span></th></tr></thead>
         <tbody id="prime-tbody"></tbody>
       </table>
     </div>
 
     <div class="disclaimer">
-      ⚠️ <strong>Known Limitations:</strong> These are computational observations only. Fitting bias, normalization sensitivity, multiple-testing effects, and finite-window artifacts have not been fully ruled out. Independent independent replication, bootstrap controls, and peer review are needed before drawing any strong conclusions.
+      ⚠️ <span data-li="en"><strong>Known Limitations:</strong> These are computational observations only. Fitting bias, normalization sensitivity, multiple-testing effects, and finite-window artifacts have not been fully ruled out. Independent replication, bootstrap controls, and peer review are needed before drawing any strong conclusions.</span><span data-li="mn"><strong>Хязгаарлалт:</strong> Эдгээр нь зөвхөн тооцооллын ажиглалт. Тохируулгын гажилт, норчлолын мэдрэмж, олон шалгалтын нөлөө, төгсгөлөг цонхны нөлөөг бүрэн арилгаагүй. Хүчтэй дүгнэлт хийхийн өмнө бие даасан давтан шалгалт, bootstrap хяналт, peer review шаардлагатай.</span>
     </div>
   </div>
 
@@ -469,19 +469,19 @@ h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-backgr
   </div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1rem;">
     <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;">
-      <div style="font-size:.7rem;color:var(--sub);margin-bottom:.3rem;">Mean r</div>
+      <div style="font-size:.7rem;color:var(--sub);margin-bottom:.3rem;"><span data-li="en">Mean r</span><span data-li="mn">Дундаж r</span></div>
       <div style="font-size:1.4rem;font-weight:700;color:var(--cyan);" id="boot-mean">—</div>
     </div>
     <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;">
-      <div style="font-size:.7rem;color:var(--sub);margin-bottom:.3rem;">Std r</div>
+      <div style="font-size:.7rem;color:var(--sub);margin-bottom:.3rem;"><span data-li="en">Std r</span><span data-li="mn">Стандарт хазайлт r</span></div>
       <div style="font-size:1.4rem;font-weight:700;color:var(--cyan);" id="boot-std">—</div>
     </div>
     <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;">
-      <div style="font-size:.7rem;color:var(--sub);margin-bottom:.3rem;">95% CI low</div>
+      <div style="font-size:.7rem;color:var(--sub);margin-bottom:.3rem;"><span data-li="en">95% CI low</span><span data-li="mn">95% ИХ доод</span></div>
       <div style="font-size:1.4rem;font-weight:700;color:var(--cyan);" id="boot-ci-lo">—</div>
     </div>
     <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;">
-      <div style="font-size:.7rem;color:var(--sub);margin-bottom:.3rem;">95% CI high</div>
+      <div style="font-size:.7rem;color:var(--sub);margin-bottom:.3rem;"><span data-li="en">95% CI high</span><span data-li="mn">95% ИХ дээд</span></div>
       <div style="font-size:1.4rem;font-weight:700;color:var(--cyan);" id="boot-ci-hi">—</div>
     </div>
   </div>
@@ -734,7 +734,7 @@ function loadFile(f) {
     }
     dz.classList.add('has-file');
     document.getElementById('upload-title').textContent =
-      `✅ ${f.name} — ${zeros.length.toLocaleString()} zeros loaded`;
+      (document.body.classList.contains('mn')?`✅ ${f.name} — ${zeros.length.toLocaleString()} тэг ачааллаа`:`✅ ${f.name} — ${zeros.length.toLocaleString()} zeros loaded`);
     document.getElementById('run-btn').disabled = false;
     log(`Loaded ${zeros.length.toLocaleString()} zeros from ${f.name}`, 'ok');
   };

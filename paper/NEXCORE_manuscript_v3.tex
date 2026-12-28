@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\title{Sign of the Zero-Sum $f(x)=-2x^{-1/2}\sum_\gamma\cos(\gamma\log x)$ at Primes and Prime Powers:\\
+A Reproducible Recomputation and Audit\\[0.4em]
+\large\normalfont Revised manuscript (V3) --- computational observations, not a proof of any conjecture}
+\author{Myagmardorj Namnansuren\\ \small Nexcore LTD, Ulaanbaatar, Mongolia}
+\date{December 2026\\ \small Code and data: \url{https://github.com/myagmardorj-cloud/Myagmardorj}\quad Zenodo (V3.0): DOI 10.5281/zenodo.25706260}
+\begin{document}
+\maketitle
+\begin{abstract}
+We recompute $f(x)=-2x^{-1/2}\sum_{\gamma}\cos(\gamma\log x)$ over three blocks of
+Odlyzko's tables of zeros of $\zeta(s)$ (heights up to $7.5\times10^{4}$, near $6\times10^{5}$, and near $2.7\times10^{11}$)
+at the integers $x=2,\dots,59$. In every block $f$ is positive at all 17 primes and at all 8 proper prime powers in the range,
+with a prime-versus-composite Cohen's $d\approx 2.54$ in each block. These signs are expected from Landau's formula
+$\sum_{0<\gamma\le T}x^{\rho}=-T\Lambda(x)/(2\pi)+O_x(\log T)$ \cite{gonek,dhp}, whose leading term is supported on prime powers;
+accordingly $f(4)>f(7)$ in the first block, so the sign of $f$ alone cannot separate primes from prime powers.
+We make no claim of novelty for this effect. Our contributions are (i) an independent re-implementation with a point-by-point
+comparison against the original code (354 values, maximum absolute difference $3.5\times10^{-3}$), (ii) a corrected effect size
+and corrected base-height handling for the high block, and (iii) an audit of an earlier lag-covariance analysis, whose
+Pearson correlations with the Bogomolny--Keating-type predictor $\log^2 k/k$ ($r=0.68,0.45,0.51$) are shown to be unstable under
+removing a single lag or splitting the sample, and are therefore not offered as evidence. Earlier statements in a preliminary
+version ($r\ge 0.94$, and a Chebyshev-validated $r=0.017$) were not reproduced by the released code and are withdrawn.
+\end{abstract}
+
+\section{Data and method}
+Blocks: zeros1 (rows 1--100{,}000, $\gamma\in[14.1,\,74{,}920.8]$), zeros6 (rows 1{,}000{,}001--1{,}100{,}000, $\gamma\in[600{,}270.3,\,654{,}851.9]$),
+zeros\_ht (rows 1--10{,}000 of the table for zeros $10^{12}+1,\dots$, $\gamma\approx2.6765\times10^{11}$; the file lists $\gamma-267653395647$, which must be added back).
+We evaluate $f(x)$ for $x=2,\dots,59$ (17 primes, 8 proper prime powers, 33 other integers). Phases for the high block are formed as
+$\gamma\log x$ with the large constant part reduced modulo $2\pi$ at 46-digit precision; this does not add precision beyond the table's $10^{-8}$ accuracy.
+Cohen's $d$ uses the pooled standard deviation of the 17 primes versus the 41 composites. Because the same zeros are reused for every $x$,
+we treat $d$ as descriptive, not as an inferential test statistic.
+
+\section{Results}
+\begin{table}[h]\centering
+\begin{tabular}{lrrrrr}\toprule
+Block & mean (primes) & mean (composites) & mean (powers $k\ge2$) & positive primes/powers & $d$\\\midrule
+zeros1 & 4087.31 & 343.08 & 1762.87 & 17/17, 8/8 & 2.5391\\
+zeros6 & 2978.84 & 250.92 & 1284.90 & 17/17, 8/8 & 2.5388\\
+zeros\_ht & 139.43 & 11.48 & 59.99 & 17/17, 8/8 & 2.5490\\\bottomrule
+\end{tabular}
+\caption{Recomputed values on $x=2,\dots,59$. A secondary range $x=60,\dots,119$ was chosen after seeing the first results; all 13 primes and 64, 81 are positive in each block, but this range is exploratory.}
+\end{table}
+Comparison with the Landau main term $L(x)=(\gamma_{\max}-\gamma_{\min})\Lambda(x)/(\pi x)$ gives mean absolute errors $0.98$, $0.89$, $0.96$ over the 58 points.
+At $x=4$ in zeros1: $f(4)=4130.47$ versus $L(4)=4131.77$.
+
+\section{Audit of the lag-covariance analysis}
+Let $u_i$ be the mean-subtracted gaps of consecutive zeros, $A(k)=\mathrm{mean}(u_iu_{i+k})$, $B(k)=\log^2k/k$, and $r$ the Pearson correlation over the 12 prime lags $2,\dots,37$.
+\begin{table}[h]\centering
+\begin{tabular}{lrrrr}\toprule
+Block & all 12 lags & omit $k=2$ & $f$-window & 10-part range\\\midrule
+zeros1 & 0.6847 & 0.4389 & 0.6847 & $-0.033\dots0.826$\\
+zeros6 & 0.4509 & $-0.2229$ & 0.2317 & $0.188\dots0.282$\\
+zeros\_ht & 0.5114 & $-0.2938$ & 0.5114 & $-0.176\dots0.775$\\\bottomrule
+\end{tabular}
+\caption{Sensitivity of the lag correlation. The sign changes in two of three blocks when one lag is removed. The ranges are not confidence intervals.}
+\end{table}
+The sign instability and wide sub-sample ranges mean these correlations do not constitute evidence for a prime-lag covariance. We also found no derivation in the two-point correlation theory of Bogomolny and Keating \cite{bk,bk13} that yields this particular index covariance.
+
+\section{Retractions and limitations}
+(1) A correlation $r\ge0.94$ in an earlier draft could not be reproduced and is withdrawn. (2) A Chebyshev-based value $r=0.017$ in archived material has no recoverable procedure in the released code and is not used here. (3) An earlier mean of 538 for the high block omitted the base height and is replaced by 139.43. (4) The effect size formula was corrected to use the pooled standard deviation. This work is computational; it proves nothing about the Riemann Hypothesis and has not been independently reviewed.
+
+\section{Reproducibility}
+\texttt{python verify\_v3.py} recomputes all tables without calling the earlier code; \texttt{python compare\_v3.py} compares both implementations at every point. Data checksums are in \texttt{DATA\_SHA256.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{gonek} S. M. Gonek, \emph{A formula of Landau and mean values of $\zeta(s)$}, in Topics in Analytic Number Theory (S. W. Graham, J. D. Vaaler, eds.), Univ. of Texas Press, 1985, 92--97. [citation details to be verified before submission]
+\bibitem{bk} E. Bogomolny and J. P. Keating, \emph{Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation}, Phys. Rev. Lett. 77 (1996) 1472.
+\bibitem{bk13} E. Bogomolny and J. P. Keating, \emph{Two-point correlation function for Dirichlet $L$-functions}, arXiv:1307.6010 (2013).
+\bibitem{dhp} B. Durkan, C. Hughes and A. Pearce-Crump, \emph{Generalisations of the Landau--Gonek theorem and applications to mean values of zeta}, arXiv:2601.18025 (2026).
+\bibitem{odl} A. Odlyzko, \emph{Tables of zeros of the Riemann zeta function}, \url{https://www.dtc.umn.edu/~odlyzko/zeta_tables/}.
+\end{thebibliography}
+\end{document}
