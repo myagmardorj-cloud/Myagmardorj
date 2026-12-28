@@ -247,7 +247,7 @@ PAPER_FOOTER = """
     <a href="/paper1/about.html">About</a>
   </span>
   <span class="MN-foot-right">
-    <a href="https://zenodo.org/records/20077673">DOI</a>
+    <a href="https://zenodo.org/records/25706260">DOI</a>
   </span>
 </footer>
 """

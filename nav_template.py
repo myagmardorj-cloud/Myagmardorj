@@ -187,7 +187,7 @@ P1_FOOT = """<footer class="MN-foot">
     <span class="MN-foot-sep">·</span>
     <a href="/paper1/about.html"><span data-li="en">About</span><span data-li="mn">Тухай</span></a>
     <span class="MN-foot-sep">·</span>
-    <a href="https://zenodo.org/records/20077673" target="_blank">DOI</a>
+    <a href="https://zenodo.org/records/25706260" target="_blank">DOI</a>
   </span>
   <span>v0.4</span>
 </footer>"""
